@@ -3,294 +3,516 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kylliann Larcher — Portfolio Data & IA</title>
-  <meta name="description" content="Kylliann Larcher — Étudiant Bachelor IT Data & IA. Futur alternant Analyste & Traitement de Données d’Essai chez TechnicAtome. Projets : data, ML, traitement du signal, visualisation.">
-  <meta property="og:title" content="Kylliann Larcher — Portfolio Data & IA">
-  <meta property="og:description" content="Projets Data/IA, traitement du signal, visualisation, outils Python.">
+  <title>Kylliann Larcher · Data & IA</title>
+  <meta name="description" content="Kylliann Larcher, étudiant en Bachelor Data & IA à La Plateforme_ (Marseille) et alternant data chez TechnicAtome. Évaluation de modèles d'IA, systèmes multi-agents, applications web, algorithmes.">
+  <meta property="og:title" content="Kylliann Larcher · Data & IA">
+  <meta property="og:description" content="L'IA est en train de tout changer. Je compte bien en faire partie.">
   <meta property="og:type" content="website">
+  <meta property="og:image" content="img/profile.webp">
+  <meta name="theme-color" content="#0e0f11">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/styles.css">
-
+  <script>
+    // Applique le thème avant l'affichage pour éviter le flash
+    (function () {
+      var t = localStorage.getItem('theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+      document.documentElement.classList.add('js');
+    })();
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Aller au contenu</a>
-  <header class="site-header container">
-    <div class="brand">
-      <span class="logo">KL</span>
-      <strong>Kylliann Larcher</strong>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Retour en haut">
+        <span class="mono-mark">KL</span>
+        <span class="brand-name">Kylliann Larcher</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="#projets">Projets</a>
+        <a href="#labo">Labo</a>
+        <a href="#competences">Compétences</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Changer de thème">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+        </button>
+      </div>
     </div>
-    <nav class="nav">
-      <a href="#projects">Projets</a>
-      <a href="#skills">Compétences</a>
-      <a href="#contact">Contact</a>
-      <button id="themeToggle" aria-label="Basculer le thème">🌓</button>
-    </nav>
   </header>
 
-  <section class="hero container">
-    <div class="hero-grid">
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero container" id="top">
       <div class="hero-text">
-        <h1>Étudiant Data & IA</h1>
-        <p class="role">Alternant — Analyste & Traitement de Données d’Essai à <a href="https://www.technicatome.com/" target="_blank" rel="noopener noreferrer">TechnicAtome</a></p>
-        <p class="sub">J’analyse et valorise des données d’essai pour aider les équipes à décider plus vite et mieux.</p>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Data & IA · Marseille</p>
+        <h1 class="rotator" id="rotator">
+          <span class="sr-only">Kylliann Larcher, Data & IA : l'IA est en train de tout changer, je compte bien en faire partie.</span>
+          <span class="rotator-stack" aria-hidden="true">
+            <span class="phrase">L'IA est en train de tout changer. <em>Je compte bien en faire partie.</em></span>
+            <span class="phrase">Je construis avec l'IA <em>ce qui manque autour de moi</em>.</span>
+            <span class="phrase">Une idée le soir, <em>un prototype le lendemain</em>.</span>
+            <span class="phrase">J'automatise tout, <em>sauf la décision</em>.</span>
+            <span class="phrase"><em>Je ne fais que commencer.</em></span>
+            <span class="typed-line"><span class="typed" id="typed"></span><span class="caret"></span></span>
+          </span>
+        </h1>
+        <p class="lede">Étudiant en Bachelor Data & IA à La Plateforme_, alternant analyste des données d'essai chez <a href="https://www.technicatome.com/" target="_blank" rel="noopener noreferrer">TechnicAtome</a>. J'aime les projets où l'on mesure : évaluer un modèle, comparer des algorithmes, tester une application jusqu'en production.</p>
         <div class="hero-cta">
-          <a href="#projects" class="btn">Voir mes projets</a>
-          <a href="https://drive.google.com/file/d/1zrbZZ27VoGCTMLfP-KUdMWd26AX4X3uR/view?usp=sharing" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Télécharger mon CV</a>
+          <a href="#projets" class="btn btn-primary">Voir les projets</a>
+          <a href="https://drive.google.com/file/d/1zrbZZ27VoGCTMLfP-KUdMWd26AX4X3uR/view?usp=sharing" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">CV (PDF)</a>
+          <a href="https://github.com/kylliann-larcher" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
-      <div class="hero-media">
-        <img src="img/profile.webp" alt="Photo de Kylliann" class="profile-pic" width="300" height="300" loading="eager" onerror="this.style.display='none'">
-      </div>
-    </div>
-  </section>
+      <figure class="hero-figure">
+        <div class="photo-frame"><img src="img/profile.webp" alt="Portrait de Kylliann Larcher" width="420" height="420" loading="eager"></div>
+        <figcaption><span>fig. 01</span> Kylliann Larcher</figcaption>
+      </figure>
+    </section>
 
-  <main id="main" class="container">
-    <section id="projects" class="section">
-      <h2>Projets à la <a href="http://www.laplateforme.io">Plateforme</a>_</h2>
-      <div class="project-grid">
-        
-        <article class="card" style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">
-          <header>
-            <h3>Amazing Mazes</h3>
-            <ul class="tags">
-              <li>Python</li>
-              <li>Algorithmes</li>
-              <li>Jeu</li>
+    <section class="facts container" aria-label="En bref">
+      <dl>
+        <div><dt>Alternance</dt><dd>TechnicAtome<span>2025 → 2027</span></dd></div>
+        <div><dt>Formation</dt><dd>Bachelor Data & IA<span>La Plateforme_</span></dd></div>
+        <div><dt>En production</dt><dd><a href="https://caroutremer.com" target="_blank" rel="noopener noreferrer">caroutremer.com</a><span>Plateforme web</span></dd></div>
+        <div><dt>En ce moment</dt><dd>Série LinkedIn<span>Les goulots de l'IA</span></dd></div>
+      </dl>
+    </section>
+
+    <!-- ============ PROJETS À LA UNE ============ -->
+    <section class="section container" id="projets">
+      <div class="section-head">
+        <p class="kicker">01 / Projets à la une</p>
+        <h2>Ce que je montre en premier</h2>
+        <p class="section-intro">Quatre projets qui couvrent ce que je sais faire : évaluer de l'IA, l'orchestrer, la mettre dans un produit, et livrer une application complète.</p>
+      </div>
+
+      <div class="featured">
+
+        <!-- Production vidéo -->
+        <article class="feature reveal">
+          <div class="feature-body">
+            <p class="feature-meta"><span>Oct. 2026 · IA · Automatisation</span><span class="badge badge-open">Open source</span></p>
+            <h3>Production vidéo automatisée</h3>
+            <p class="feature-pitch">Des chaînes de production qui transforment un script validé en vidéo courte prête à publier, pour TikTok, Instagram et YouTube Shorts.</p>
+            <ul class="points">
+              <li><strong>Archives Sombres</strong> : pipeline Python de montage (images, voix, sous-titres animés) en MP4 vertical 1080×1920, programmation des publications.</li>
+              <li><strong>Studio animé</strong> : vidéos en HTML rendues avec HyperFrames, en français et en anglais, avec voix off locale, musique et export par plateforme.</li>
+              <li><strong>Validation humaine</strong> obligatoire avant chaque voix et chaque publication.</li>
             </ul>
-          </header>
-          <p>Génération et résolution de labyrinthes avec interface graphique interactive. Plusieurs algorithmes, export d’images, et modes de jeu inclus.</p>
-          <div class="actions">
-            <a class="btn small" href="https://github.com/kylliann-larcher/amazing-mazes" target="_blank" rel="noopener">GitHub</a>
-            <!-- Ajoute un lien Demo si tu as une démo en ligne, sinon retire ce bouton -->
+            <ul class="stack"><li>Python</li><li>FFmpeg</li><li>Node.js</li><li>HyperFrames</li><li>Claude Code</li></ul>
+            <div class="links">
+              <a class="link-arrow" href="https://github.com/kylliann-larcher/archives-sombres" target="_blank" rel="noopener noreferrer">Voir le pipeline</a>
+            </div>
+          </div>
+          <div class="feature-visual" aria-hidden="true">
+            <ol class="pipeline">
+              <li><span>01</span>Script</li>
+              <li><span>02</span>Validation</li>
+              <li><span>03</span>Voix</li>
+              <li><span>04</span>Montage</li>
+              <li><span>05</span>Export 9:16</li>
+            </ol>
           </div>
         </article>
-        <article class="card">
-  <header>
-    <h3>Zeno Paradoxes</h3>
-    <ul class="tags">
-      <li>Python</li>
-      <li>Mathématiques</li>
-      <li>Visualisation</li>
-    </ul>
-  </header>
-  <p>Exploration interactive des paradoxes de Zénon à travers des animations et des visualisations. Ce projet permet de mieux comprendre les concepts d’infini, de limites et de mouvement en mathématiques.</p>
-  <div class="actions">
-    <a class="btn small" href="https://github.com/axel-achart/zeno-paradoxes" target="_blank" rel="noopener">GitHub</a>
-    <!-- Ajoute un lien Demo si tu as une démo en ligne, sinon retire ce bouton -->
-  </div>
-</article>
-<article class="card">
-  <header>
-    <h3>Netflix Insights</h3>
-    <ul class="tags">
-      <li>Python</li>
-      <li>Data Viz</li>
-      <li>Analyse</li>
-    </ul>
-  </header>
-  <p>Analyse et visualisation interactive de données Netflix : tendances, recommandations, exploration des films et séries selon différents critères.</p>
-  <div class="actions">
-    <a class="btn small" href="https://github.com/axel-achart/netflix-insights" target="_blank" rel="noopener">GitHub</a>
-    <!-- Ajoute un lien Demo si tu as une démo en ligne, sinon retire ce bouton -->
-  </div>
-</article>
-<article class="card">
-  <header>
-    <h3>Lingua Franca</h3>
-    <ul class="tags">
-      <li>Python</li>
-      <li>NLP</li>
-      <li>Analyse de texte</li>
-    </ul>
-  </header>
-  <p>Outil d’analyse linguistique pour explorer, comparer et visualiser des textes en français. Extraction de statistiques, visualisations et traitement automatique du langage.</p>
-  <div class="actions">
-    <a class="btn small" href="https://github.com/axel-achart/lingua-franca" target="_blank" rel="noopener">GitHub</a>
-    <!-- Ajoute un lien Demo si tu as une démo en ligne, sinon retire ce bouton -->
-  </div>
-</article>
-<article class="card">
-  <header>
-    <h3>Project R1 Name</h3>
-    <ul class="tags">
-      <li>Python</li>
-      <li>Data Science</li>
-      <li>Exploration</li>
-    </ul>
-  </header>
-  <p>Projet d’exploration et d’analyse de données avec Python. Visualisations, extraction d’insights et manipulation de jeux de données variés.</p>
-  <div class="actions">
-    <a class="btn small" href="https://github.com/axel-achart/Project_R1_Name" target="_blank" rel="noopener">GitHub</a>
-  </div>
-</article>
-<article class="card">
-  <header>
-    <h3>PALS Analysis</h3>
-    <ul class="tags">
-      <li>Python</li>
-      <li>Analyse</li>
-      <li>Data Science</li>
-    </ul>
-  </header>
-  <p>Analyse et visualisation de données PALS (Positron Annihilation Lifetime Spectroscopy) : extraction de paramètres, traitement de signaux et interprétation scientifique.</p>
-  <div class="actions">
-    <a class="btn small" href="https://github.com/axel-achart/pals-analysis" target="_blank" rel="noopener">GitHub</a>
-  </div>
-</article>
-<article class="card">
-  <header>
-    <h3>Dr Death</h3>
-    <ul class="tags">
-      <li>Python</li>
-      <li>Data Science</li>
-      <li>Analyse</li>
-    </ul>
-  </header>
-  <p>Analyse de données médicales et exploration de cas cliniques autour du phénomène "Dr Death". Visualisations, extraction d’insights et réflexion sur l’éthique médicale.</p>
-  <div class="actions">
-    <a class="btn small" href="https://github.com/axel-achart/dr-death" target="_blank" rel="noopener">GitHub</a>
-    <!-- Ajoute un lien Demo si tu as une démo en ligne, sinon retire ce bouton -->
-  </div>
-</article>
-<article class="card">
-  <header>
-    <h3>Sudoku Solver</h3>
-    <ul class="tags">
-      <li>Python</li>
-      <li>Algorithmes</li>
-      <li>Résolution</li>
-    </ul>
-  </header>
-  <p>Application de résolution automatique de grilles de Sudoku : algorithmes de backtracking, interface utilisateur simple et visualisation étape par étape de la solution.</p>
-  <div class="actions">
-    <a class="btn small" href="https://github.com/kylliann-larcher/Sudoku-solver" target="_blank" rel="noopener">GitHub</a>
-    <!-- Ajoute un lien Demo si tu as une démo en ligne, sinon retire ce bouton -->
-  </div>
-</article>
-<article class="card">
-  <header>
-    <h3>Budget Buddy</h3>
-    <ul class="tags">
-      <li>Python</li>
-      <li>Gestion</li>
-      <li>Finance</li>
-    </ul>
-  </header>
-  <p>Application de gestion de budget personnel : suivi des dépenses et revenus, visualisations interactives, et outils d’analyse pour mieux gérer ses finances au quotidien.</p>
-  <div class="actions">
-    <a class="btn small" href="https://github.com/kylliann-larcher/Budget_buddy" target="_blank" rel="noopener">GitHub</a>
-    <!-- Ajoute un lien Demo si tu as une démo en ligne, sinon retire ce bouton -->
-  </div>
-</article>
-<article class="card">
-  <header>
-    <h3>Projet Pendu</h3>
-    <ul class="tags">
-      <li>Python</li>
-      <li>Jeu</li>
-      <li>Interface</li>
-    </ul>
-  </header>
-  <p>Jeu du pendu développé en Python : interface utilisateur simple, gestion des scores et choix de mots aléatoires pour jouer seul ou à plusieurs.</p>
-  <div class="actions">
-    <a class="btn small" href="https://github.com/kylliann-larcher/Projet_pendu" target="_blank" rel="noopener">GitHub</a>
-    <!-- Ajoute un lien Demo si tu as une démo en ligne, sinon retire ce bouton -->
-  </div>
-</article>
-<article class="card">
-  <header>
-    <h3>Calculator</h3>
-    <ul class="tags">
-      <li>Python</li>
-      <li>Calculatrice</li>
-      <li>Interface</li>
-    </ul>
-  </header>
-  <p>Application de calculatrice développée en Python : opérations de base, interface utilisateur intuitive et gestion des erreurs pour faciliter les calculs quotidiens.</p>
-  <div class="actions">
-    <a class="btn small" href="https://github.com/kylliann-larcher/calculator" target="_blank" rel="noopener">GitHub</a>
-    <!-- Ajoute un lien Demo si tu as une démo en ligne, sinon retire ce bouton -->
-  </div>
-</article>
-<article class="card">
-  <header>
-    <h3>Hanoi Tower</h3>
-    <ul class="tags">
-      <li>Python</li>
-      <li>Algorithmes</li>
-      <li>Jeu</li>
-    </ul>
-  </header>
-  <p>Simulation et résolution du jeu des tours de Hanoï : visualisation des étapes, algorithme récursif et interface interactive pour comprendre ce célèbre problème mathématique.</p>
-  <div class="actions">
-    <a class="btn small" href="https://github.com/kylliann-larcher/hanoi-tower" target="_blank" rel="noopener">GitHub</a>
-    <!-- Ajoute un lien Demo si tu as une démo en ligne, sinon retire ce bouton -->
-  </div>
-</article>
+
+        <!-- ai-eval-lab -->
+        <article class="feature reveal">
+          <div class="feature-body">
+            <p class="feature-meta"><span>Oct. 2026 · IA · Évaluation</span><span class="badge badge-open">Open source</span></p>
+            <h3>ai-eval-lab</h3>
+            <p class="feature-pitch">Évaluer un modèle d'IA, c'est souvent là que tout coince. Deux pièges démontrés avec du code qui tourne en quelques secondes, sans GPU ni clé API.</p>
+            <ul class="points">
+              <li><strong>Le piège de l'<span class="term" tabindex="0" data-term="accuracy">accuracy</span></strong> sur des anomalies rares (1 %) : trois modèles à 98–99,6 % d'accuracy, mais un <span class="term" tabindex="0" data-term="rappel">rappel</span> qui va de 0 % à 83 %.</li>
+              <li><strong>L'évaluation d'un <span class="term" tabindex="0" data-term="rag">RAG</span></strong> : <span class="term" tabindex="0" data-term="recallk">recall@k</span>, <span class="term" tabindex="0" data-term="mrr">MRR</span>, <span class="term" tabindex="0" data-term="regression">régressions</span> question par question entre deux versions.</li>
+              <li><strong>Un juge automatique calibré</strong> sur des annotations manuelles (<span class="term" tabindex="0" data-term="kappa">kappa de Cohen</span> 0,83), avec <span class="term" tabindex="0" data-term="juge-llm">juge LLM</span> optionnel.</li>
+            </ul>
+            <ul class="stack"><li>Python</li><li>scikit-learn</li><li>pytest</li><li>GitHub Actions</li><li>RAG</li></ul>
+            <div class="links">
+              <a class="link-arrow" href="https://github.com/kylliann-larcher/ai-eval-lab" target="_blank" rel="noopener noreferrer">Voir le code</a>
+            </div>
+          </div>
+          <div class="feature-visual" aria-hidden="true">
+            <div class="chart">
+              <p class="chart-title">Même accuracy, rappel très différent</p>
+              <div class="chart-legend"><span class="lg lg-acc">Accuracy</span><span class="lg lg-rec">Rappel</span></div>
+              <div class="chart-row">
+                <span class="chart-label">Toujours « normal »</span>
+                <div class="bars"><span class="bar acc" style="--v:99"><b>99,0 %</b></span><span class="bar rec" style="--v:0"><b>0 %</b></span></div>
+              </div>
+              <div class="chart-row">
+                <span class="chart-label">Isolation Forest</span>
+                <div class="bars"><span class="bar acc" style="--v:98"><b>98,0 %</b></span><span class="bar rec" style="--v:6.7"><b>6,7 %</b></span></div>
+              </div>
+              <div class="chart-row">
+                <span class="chart-label">Gradient boosting pondéré</span>
+                <div class="bars"><span class="bar acc" style="--v:99.6"><b>99,6 %</b></span><span class="bar rec is-high" style="--v:83.3"><b>83,3 %</b></span></div>
+              </div>
+              <p class="chart-note">6 000 points de test, dont 60 anomalies.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- CarOutremer -->
+        <article class="feature reveal">
+          <div class="feature-body">
+            <p class="feature-meta"><span>Août 2026 · Web · Full-stack</span><span class="badge badge-live">En ligne</span></p>
+            <h3>CarOutremer</h3>
+            <p class="feature-pitch">Plateforme de location de voitures entre particuliers pour les 11 territoires d'Outre-mer. Les propriétaires publient, les locataires cherchent sur la carte, réservent par dates et laissent un avis.</p>
+            <ul class="points">
+              <li><strong>Réservation transactionnelle</strong>, messagerie temps réel, notifications, favoris synchronisés, modération admin.</li>
+              <li><strong>Testé à trois niveaux</strong> : <span class="term" tabindex="0" data-term="test-unitaire">tests unitaires</span>, tests des <span class="term" tabindex="0" data-term="firestore-rules">règles de sécurité Firestore</span> sur émulateurs, parcours <span class="term" tabindex="0" data-term="e2e">de bout en bout</span> Playwright.</li>
+              <li><strong>Déployé</strong> sur Firebase Hosting et <span class="term" tabindex="0" data-term="cloud-functions">Cloud Functions</span>, mesure d'audience sans cookie.</li>
+            </ul>
+            <ul class="stack"><li>React 18</li><li>TypeScript</li><li>Vite</li><li>Tailwind</li><li>Firebase</li><li>Leaflet</li><li>Playwright</li></ul>
+            <div class="links">
+              <a class="link-arrow" href="https://caroutremer.com" target="_blank" rel="noopener noreferrer">Voir le site</a>
+              <span class="private-note">Code privé</span>
+            </div>
+          </div>
+          <div class="feature-visual visual-map" aria-hidden="true">
+            <div class="map-card">
+              <div class="map-grid"></div>
+              <span class="pin" style="--x:22%;--y:38%"></span>
+              <span class="pin" style="--x:30%;--y:52%"></span>
+              <span class="pin pin-hot" style="--x:58%;--y:44%"></span>
+              <span class="pin" style="--x:74%;--y:62%"></span>
+              <span class="pin" style="--x:84%;--y:30%"></span>
+              <div class="map-booking">
+                <p class="mb-title">Réservation</p>
+                <p class="mb-row"><span>Du</span><span>12 janv.</span></p>
+                <p class="mb-row"><span>Au</span><span>19 janv.</span></p>
+                <p class="mb-ok">Confirmée</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Atelier-IA -->
+        <article class="feature reveal">
+          <div class="feature-body">
+            <p class="feature-meta"><span>Juin 2026 · IA · Multi-agents</span><span class="badge">Code privé</span></p>
+            <h3>Atelier-IA</h3>
+            <p class="feature-pitch">Un atelier logiciel autonome : on lui donne une spécification en langage naturel, et une équipe d'<span class="term" tabindex="0" data-term="multi-agents">agents IA</span> spécialisés conçoit, code, teste et documente le projet.</p>
+            <ul class="points">
+              <li><strong>Six agents</strong> (chef de projet, analyste, architecte, développeur, reviewer, RAG) qui ne se parlent que par un bus de messages <span class="term" tabindex="0" data-term="pubsub">pub/sub</span>.</li>
+              <li><strong>API <span class="term" tabindex="0" data-term="fastapi">FastAPI</span></strong> avec streaming <span class="term" tabindex="0" data-term="websocket">WebSocket</span> des réponses, mémoire et <span class="term" tabindex="0" data-term="vectoriel">recherche documentaire vectorielle</span>.</li>
+              <li><strong>Indépendant du fournisseur</strong> de <span class="term" tabindex="0" data-term="llm">LLM</span> grâce à <span class="term" tabindex="0" data-term="litellm">LiteLLM</span>.</li>
+            </ul>
+            <ul class="stack"><li>Python</li><li>FastAPI</li><li>asyncio</li><li>Redis</li><li>LiteLLM</li><li>RAG</li></ul>
+          </div>
+          <div class="feature-visual" aria-hidden="true">
+            <div class="agents">
+              <span class="agent" style="--a:0">PM</span>
+              <span class="agent" style="--a:1">Analyst</span>
+              <span class="agent" style="--a:2">Architect</span>
+              <span class="agent" style="--a:3">Developer</span>
+              <span class="agent" style="--a:4">Reviewer</span>
+              <span class="agent" style="--a:5">RAG</span>
+              <span class="bus">bus pub/sub</span>
+            </div>
+          </div>
+        </article>
+
       </div>
     </section>
 
-    <section id="personal-project" class="section">
-      <h2>Projet personnel</h2>
-      <div class="project-grid">
-        <article class="card">
-          <header>
-         Demo</h3>
-            <ul class="tags">
-              <li>Python</li>
-              <li>Interface</li>
-              <li>Visualisation</li>
-            </ul>
-          </header>
-          <p>Interface graphique de démonstration pour la visualisation et l’analyse de données.</p>
-          <div class="actions">
-            <a class="btn small" href="https://github.com/kylliann-larcher/IHM_Technic_Atome_demo" target="_blank" rel="noopener">GitHub</a>
-            <!-- Ajoute un lien Demo si tu as une démo en ligne, sinon retire ce bouton -->
-          </div>
+    <!-- ============ LABO ============ -->
+    <section class="section container" id="labo">
+      <div class="section-head">
+        <p class="kicker">02 / Labo</p>
+        <h2>Algorithmes, data et applications</h2>
+        <p class="section-intro">Projets réalisés à La Plateforme_, seul ou en équipe, du plus récent au plus ancien.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filtrer les projets">
+        <button type="button" class="chip is-active" data-filter="all" aria-pressed="true">Tous</button>
+        <button type="button" class="chip" data-filter="algo" aria-pressed="false">Algorithmes</button>
+        <button type="button" class="chip" data-filter="data" aria-pressed="false">Data</button>
+        <button type="button" class="chip" data-filter="app" aria-pressed="false">Applications</button>
+      </div>
+
+      <div class="grid" id="projectGrid">
+        <p class="year-sep" data-year="2026"><span>2026</span></p>
+        <article class="card reveal" data-cat="data" data-year="2026">
+          <p class="card-meta"><time datetime="2026-09">Sept. 2026</time> · Data · IA · En équipe</p>
+          <h3><a class="card-link" href="https://github.com/axel-achart/apartment-hunter" target="_blank" rel="noopener noreferrer">Apartment Hunter</a></h3>
+          <p>Estime le prix de vente d'une maison de la région de Seattle à partir de 7 caractéristiques, sur 21 613 ventes réelles. Le meilleur modèle, un <span class="term" tabindex="0" data-term="gradient-boosting">gradient boosting</span>, se trompe d'environ 13 % en moyenne, et une application <span class="term" tabindex="0" data-term="flask">Flask</span> donne l'estimation en un clic.</p>
+          <ul class="stack"><li>Python</li><li>scikit-learn</li><li>Flask</li><li>Jupyter</li></ul>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="card reveal" data-cat="algo" data-year="2026">
+          <p class="card-meta"><time datetime="2026-09">Sept. 2026</time> · Algorithmes · En équipe</p>
+          <h3><a class="card-link" href="https://github.com/axel-achart/uneviedefourmi" target="_blank" rel="noopener noreferrer">Une vie de fourmi</a></h3>
+          <p>Algorithmes de <span class="term" tabindex="0" data-term="graphes">graphes</span> pour organiser les déplacements de fourmis dans une fourmilière.</p>
+          <ul class="stack"><li>Graphes</li><li>Algorithmes</li></ul>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="card reveal" data-cat="algo" data-year="2026">
+          <p class="card-meta"><time datetime="2026-08">Août 2026</time> · Algorithmes · IA · En équipe</p>
+          <h3><a class="card-link" href="https://github.com/axel-achart/travelling-merchant" target="_blank" rel="noopener noreferrer">Le marchand ambulant</a></h3>
+          <p>Le <span class="term" tabindex="0" data-term="tsp">problème du voyageur de commerce</span> sur 20 villes françaises : l'<span class="term" tabindex="0" data-term="christofides">algorithme de Christofides</span> comparé à un <span class="term" tabindex="0" data-term="genetique">algorithme génétique</span>.</p>
+          <ul class="stack"><li>Python</li><li>Optimisation</li></ul>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="card reveal" data-cat="data" data-year="2026">
+          <p class="card-meta"><time datetime="2026-07">Juil. 2026</time> · Data · IA · En équipe</p>
+          <h3><a class="card-link" href="https://github.com/axel-achart/eye-of-emergency" target="_blank" rel="noopener noreferrer">Eye of Emergency</a></h3>
+          <p>Modèle de <span class="term" tabindex="0" data-term="nlp">NLP</span> qui distingue les tweets signalant une vraie catastrophe de ceux qui emploient les mêmes mots au sens figuré. 82 % des tweets bien classés, sur 7 613 tweets étiquetés.</p>
+          <ul class="stack"><li>Python</li><li>NLP</li><li>Jupyter</li></ul>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="card reveal" data-cat="data" data-year="2026">
+          <p class="card-meta"><time datetime="2026-06">Juin 2026</time> · Data · IA · En équipe</p>
+          <h3><a class="card-link" href="https://github.com/axel-achart/customer-personality-analysis" target="_blank" rel="noopener noreferrer">Customer Personality Analysis</a></h3>
+          <p>Segmentation de 2 208 clients d'une épicerie en 4 profils marketing par <span class="term" tabindex="0" data-term="clustering">clustering</span>, en comparant trois algorithmes et en codant nous-mêmes le <span class="term" tabindex="0" data-term="kmeans">K-Means</span>.</p>
+          <ul class="stack"><li>Python</li><li>scikit-learn</li><li>Jupyter</li></ul>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="card reveal" data-cat="data" data-year="2026">
+          <p class="card-meta"><time datetime="2026-03">Mars 2026</time> · Data · IA · En équipe</p>
+          <h3><a class="card-link" href="https://github.com/axel-achart/cardio-vasc-risks" target="_blank" rel="noopener noreferrer">Risque cardio-vasculaire</a></h3>
+          <p>Prédiction du risque cardio-vasculaire sur 70 000 patients par <span class="term" tabindex="0" data-term="reglog">régression logistique</span>, codée à la main puis avec scikit-learn. Projet pédagogique, pas un outil médical.</p>
+          <ul class="stack"><li>Python</li><li>NumPy</li><li>scikit-learn</li></ul>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="card reveal" data-cat="data" data-year="2026">
+          <p class="card-meta"><time datetime="2026-02">Févr. 2026</time> · Data · IA · En équipe</p>
+          <h3><a class="card-link" href="https://github.com/axel-achart/new-car" target="_blank" rel="noopener noreferrer">New Car</a></h3>
+          <p>Modèle prédictif du prix d'une future voiture fictive.</p>
+          <ul class="stack"><li>Machine learning</li></ul>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </article>
+        <p class="year-sep" data-year="2025"><span>2025</span></p>
+        <article class="card reveal" data-cat="data" data-year="2025">
+          <p class="card-meta"><time datetime="2025-11">Nov. 2025</time> · Data · En équipe</p>
+          <h3><a class="card-link" href="https://github.com/axel-achart/dazzle-dash" target="_blank" rel="noopener noreferrer">Dazzle Dash</a></h3>
+          <p>Data storytelling : raconter une histoire avec des données dans un tableau de bord interactif construit avec <span class="term" tabindex="0" data-term="dash">Dash</span>.</p>
+          <ul class="stack"><li>Python</li><li>Dash</li><li>Plotly</li></ul>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="card reveal" data-cat="algo" data-year="2025">
+          <p class="card-meta"><time datetime="2025-09">Sept. 2025</time> · Algorithmes · IA</p>
+          <h3><a class="card-link" href="https://github.com/kylliann-larcher/miel-abeilles" target="_blank" rel="noopener noreferrer">Le miel et les abeilles</a></h3>
+          <p><span class="term" tabindex="0" data-term="genetique">Algorithme génétique</span> : une colonie d'abeilles optimise son trajet entre des fleurs. Sélection, croisement, mutation, et étude des paramètres.</p>
+          <ul class="stack"><li>Python</li><li>Optimisation</li></ul>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="card reveal" data-cat="algo" data-year="2025">
+          <p class="card-meta"><time datetime="2025-09">Sept. 2025</time> · Algorithmes</p>
+          <h3><a class="card-link" href="https://github.com/kylliann-larcher/amazing-mazes" target="_blank" rel="noopener noreferrer">Amazing Mazes</a></h3>
+          <p>Génère (<span class="term" tabindex="0" data-term="dfs">DFS</span>, <span class="term" tabindex="0" data-term="kruskal">Kruskal</span>) et résout (DFS, <span class="term" tabindex="0" data-term="astar">A*</span>) des labyrinthes, puis compare les algorithmes par benchmark : temps, mémoire, optimalité, limites de la récursion.</p>
+          <ul class="stack"><li>Python</li><li>Pillow</li><li>pytest</li><li>Jupyter</li></ul>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="card reveal" data-cat="data" data-year="2025">
+          <p class="card-meta"><time datetime="2025-09">Sept. 2025</time> · Simulation · En équipe</p>
+          <h3><a class="card-link" href="https://github.com/axel-achart/zeno-paradoxes" target="_blank" rel="noopener noreferrer">Zeno Paradoxes</a></h3>
+          <p>Simulation des paradoxes de Zénon d'Élée pour visualiser les notions de <span class="term" tabindex="0" data-term="serie-convergente">série convergente</span> et de limite.</p>
+          <ul class="stack"><li>Python</li><li>Mathématiques</li></ul>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="card reveal" data-cat="data" data-year="2025">
+          <p class="card-meta"><time datetime="2025-06">Juin 2025</time> · Data · IA · En équipe</p>
+          <h3><a class="card-link" href="https://github.com/axel-achart/bank-marketing" target="_blank" rel="noopener noreferrer">Bank Marketing</a></h3>
+          <p>Prédire si un client souscrira un dépôt à terme après une campagne de télémarketing bancaire, en comparant automatiquement les modèles avec <span class="term" tabindex="0" data-term="pycaret">PyCaret</span>.</p>
+          <ul class="stack"><li>Python</li><li>PyCaret</li><li>Jupyter</li></ul>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="card reveal" data-cat="algo" data-year="2025">
+          <p class="card-meta"><time datetime="2025-06">Juin 2025</time> · Algorithmes · IA · En équipe</p>
+          <h3><a class="card-link" href="https://github.com/axel-achart/auto-sokoban" target="_blank" rel="noopener noreferrer">Auto Sokoban</a></h3>
+          <p>Résolution automatique de niveaux de <span class="term" tabindex="0" data-term="sokoban">Sokoban</span> par recherche dans l'espace des états (<span class="term" tabindex="0" data-term="bfs">BFS</span>, DFS, A*).</p>
+          <ul class="stack"><li>Python</li><li>Recherche</li></ul>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="card reveal" data-cat="data" data-year="2025">
+          <p class="card-meta"><time datetime="2025-06">Juin 2025</time> · Data · En équipe</p>
+          <h3><a class="card-link" href="https://github.com/axel-achart/Projet_R_2_NAME" target="_blank" rel="noopener noreferrer">Bac France Dashboard</a></h3>
+          <p>Tableau de bord interactif des résultats du baccalauréat 2021–2024 par filière et par académie, en R avec <span class="term" tabindex="0" data-term="shiny">Shiny</span>.</p>
+          <ul class="stack"><li>R</li><li>Shiny</li><li>ggplot2</li></ul>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="card reveal" data-cat="data" data-year="2025">
+          <p class="card-meta"><time datetime="2025-06">Juin 2025</time> · Data · En équipe</p>
+          <h3><a class="card-link" href="https://github.com/axel-achart/Project_R1_Name" target="_blank" rel="noopener noreferrer">Iris en R</a></h3>
+          <p>Exploration et analyse statistique du jeu de données botanique Iris avec R.</p>
+          <ul class="stack"><li>R</li><li>Statistiques</li></ul>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="card reveal" data-cat="data" data-year="2025">
+          <p class="card-meta"><time datetime="2025-05">Mai 2025</time> · Data · En équipe</p>
+          <h3><a class="card-link" href="https://github.com/axel-achart/pals-analysis" target="_blank" rel="noopener noreferrer">Pals Analysis</a></h3>
+          <p>Analyse et visualisation des données du jeu vidéo Palworld.</p>
+          <ul class="stack"><li>Python</li><li>Data Viz</li></ul>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="card reveal" data-cat="app" data-year="2025">
+          <p class="card-meta"><time datetime="2025-05">Mai 2025</time> · Application · En équipe</p>
+          <h3><a class="card-link" href="https://github.com/axel-achart/lingua-franca" target="_blank" rel="noopener noreferrer">Lingua Franca</a></h3>
+          <p>Outil de traduction de texte qui s'appuie sur le service de traduction de Google.</p>
+          <ul class="stack"><li>Python</li><li>API</li></ul>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="card reveal" data-cat="data" data-year="2025">
+          <p class="card-meta"><time datetime="2025-04">Avr. 2025</time> · Data · En équipe</p>
+          <h3><a class="card-link" href="https://github.com/axel-achart/dr-death" target="_blank" rel="noopener noreferrer">Dr Death</a></h3>
+          <p>Visualisation de données autour de l'affaire criminelle Harold Shipman, médecin britannique.</p>
+          <ul class="stack"><li>Data Viz</li><li>Analyse</li></ul>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="card reveal" data-cat="data" data-year="2025">
+          <p class="card-meta"><time datetime="2025-04">Avr. 2025</time> · Data · En équipe</p>
+          <h3><a class="card-link" href="https://github.com/axel-achart/netflix-insights" target="_blank" rel="noopener noreferrer">Netflix Insights</a></h3>
+          <p>Analyse exploratoire des données du catalogue Netflix dans un notebook : nettoyage, exploration et visualisations.</p>
+          <ul class="stack"><li>Python</li><li>Pandas</li><li>Jupyter</li></ul>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="card reveal" data-cat="algo" data-year="2025">
+          <p class="card-meta"><time datetime="2025-03">Mars 2025</time> · Algorithmes · En équipe</p>
+          <h3><a class="card-link" href="https://github.com/kylliann-larcher/sorting-algorithms" target="_blank" rel="noopener noreferrer">Sorting Visualizer</a></h3>
+          <p>Six algorithmes de tri animés pas à pas : comparaisons en couleur, chronomètre, choix du nombre d'éléments.</p>
+          <ul class="stack"><li>Python</li><li>Pygame</li></ul>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="card reveal" data-cat="algo" data-year="2025">
+          <p class="card-meta"><time datetime="2025-03">Mars 2025</time> · Algorithmes</p>
+          <h3><a class="card-link" href="https://github.com/kylliann-larcher/Sudoku-solver" target="_blank" rel="noopener noreferrer">Sudoku Solver</a></h3>
+          <p><span class="term" tabindex="0" data-term="force-brute">Force brute</span> et <span class="term" tabindex="0" data-term="backtracking">backtracking</span> comparés sur les mêmes grilles, en <span class="term" tabindex="0" data-term="poo">programmation orientée objet</span>, avec interface Pygame.</p>
+          <ul class="stack"><li>Python</li><li>POO</li><li>Pygame</li></ul>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="card reveal" data-cat="app" data-year="2025">
+          <p class="card-meta"><time datetime="2025-03">Mars 2025</time> · Application</p>
+          <h3><a class="card-link" href="https://github.com/kylliann-larcher/Budget_buddy" target="_blank" rel="noopener noreferrer">Budget Buddy</a></h3>
+          <p>Gestion de comptes avec interface graphique : dépôts, retraits, virements, authentification et graphique du solde dans le temps. Architecture <span class="term" tabindex="0" data-term="mvc">MVC</span>.</p>
+          <ul class="stack"><li>Python</li><li>MySQL</li><li>Tkinter</li><li>Matplotlib</li></ul>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </article>
+        <article class="card reveal" data-cat="app" data-year="2025">
+          <p class="card-meta"><time datetime="2025-01">Janv. 2025</time> · Application · En équipe</p>
+          <h3><a class="card-link" href="https://github.com/axel-achart/typing-game" target="_blank" rel="noopener noreferrer">Typing Game</a></h3>
+          <p>Jeu de frappe au clavier : mots tirés au hasard, mesure de la vitesse et de la précision, meilleurs scores sauvegardés en JSON.</p>
+          <ul class="stack"><li>Python</li><li>Pygame</li></ul>
+          <span class="card-arrow" aria-hidden="true">↗</span>
         </article>
       </div>
     </section>
 
-    <section id="skills" class="section">
-      <h2>Compétences</h2>
-      <ul class="skills">
-        <li>Python</li><li>Pandas</li><li>Scikit‑learn</li><li>Signal Processing</li><li>Data Viz</li><li>SQL</li><li>Git</li><li>R</li><li>Flask</li><li>VScode</li>
-      </ul>
+    <!-- ============ EN CE MOMENT ============ -->
+    <section class="section container">
+      <div class="now reveal">
+        <p class="kicker">En ce moment</p>
+        <h2>Une série sur les goulots d'étranglement de l'IA</h2>
+        <p>Je publie sur LinkedIn une série sur ce qui bloque un projet IA entre le prototype et la production : les données, l'évaluation, le coût et la latence, l'intégration. Chaque épisode s'accompagne de code publié sur GitHub. Le premier porte sur l'évaluation, avec <a href="https://github.com/kylliann-larcher/ai-eval-lab" target="_blank" rel="noopener noreferrer">ai-eval-lab</a>.</p>
+        <ol class="episodes">
+          <li class="is-done"><span>Publié</span>Évaluation</li>
+          <li><span>À venir</span>Données</li>
+          <li><span>À venir</span>Coût et latence</li>
+          <li><span>À venir</span>Intégration</li>
+        </ol>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/kylliann-larcher" target="_blank" rel="noopener noreferrer">Suivre la série sur LinkedIn</a>
+      </div>
     </section>
 
-    <section id="timeline" class="section">
-      <h2 style="opacity: 1; transform: translateY(0px); transition: opacity 0.5s, transform 0.5s;">Parcours</h2>
+    <!-- ============ COMPÉTENCES ============ -->
+    <section class="section container" id="competences">
+      <div class="section-head">
+        <p class="kicker">03 / Compétences</p>
+        <h2>Outils de travail</h2>
+      </div>
+      <div class="skills">
+        <div class="skill-group reveal">
+          <h3>Data & ML</h3>
+          <ul><li>Python</li><li>Pandas</li><li>NumPy</li><li>SciPy</li><li>scikit-learn</li><li>PyTorch</li><li>Jupyter</li><li>R</li></ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3>IA appliquée</h3>
+          <ul><li>Évaluation de modèles</li><li>RAG</li><li>Juge LLM</li><li>Systèmes multi-agents</li><li>FastAPI</li><li>LiteLLM</li></ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Visualisation</h3>
+          <ul><li>Matplotlib</li><li>Plotly</li><li>Dash</li><li>Traitement du signal</li></ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Web</h3>
+          <ul><li>TypeScript</li><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Firebase</li><li>Node.js</li></ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Qualité & outillage</h3>
+          <ul><li>pytest</li><li>Vitest</li><li>Playwright</li><li>GitHub Actions</li><li>Git</li><li>SQL / MySQL</li><li>Linux</li><li>Docker (bases)</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PARCOURS ============ -->
+    <section class="section container" id="parcours">
+      <div class="section-head">
+        <p class="kicker">04 / Parcours</p>
+        <h2>Parcours</h2>
+      </div>
       <ol class="timeline">
-        <li>
+        <li class="reveal">
           <span class="time">2025 → 2027</span>
-          <div class="content"><strong>Alternance</strong> — Analyste &amp; Traitement de Données d’Essai — TechnicAtome</div>
+          <div>
+            <h3>Alternant analyste & traitement des données d'essai</h3>
+            <p class="org">TechnicAtome</p>
+            <p>Analyse et valorisation de données d'essai dans l'industrie, pour aider les équipes à décider plus vite.</p>
+          </div>
         </li>
-        <li>
-          <span class="time">2024 → 2026</span>
-          <div class="content"><strong>Bachelor IT — Data &amp; IA</strong> — La Plateforme_</div>
+        <li class="reveal">
+          <span class="time">2024 → 2027</span>
+          <div>
+            <h3>Bachelor IT, spécialité Data & IA</h3>
+            <p class="org">La Plateforme_ · Marseille</p>
+            <p>Formation par projets : algorithmique, data science, machine learning, développement d'applications.</p>
+          </div>
         </li>
-        <li>
+        <li class="reveal">
           <span class="time">2023 → 2024</span>
-          <div class="content"><strong>Employé polyvalent</strong> — Magaloc</div>
+          <div>
+            <h3>Employé polyvalent</h3>
+            <p class="org">Magaloc</p>
+          </div>
         </li>
       </ol>
     </section>
 
-    <section id="contact" class="section">
-      <h2>Contact</h2>
-      <p>Ouvert aux échanges : projets, collaborations, opportunités.</p>
-      <div class="contact-links">
-        <a href="mailto:kylliann.larcher@laplateforme.io" class="btn btn-outline" aria-label="Envoyer un e‑mail">Email</a>
-        <a href="https://www.linkedin.com/in/kylliann-larcher" target="_blank" rel="noopener" class="btn">LinkedIn</a>
-        <a href="https://github.com/kylliann-larcher" target="_blank" rel="noopener" class="btn">GitHub</a>
+    <!-- ============ CONTACT ============ -->
+    <section class="section container" id="contact">
+      <div class="contact reveal">
+        <p class="kicker">05 / Contact</p>
+        <h2>On en parle ?</h2>
+        <p>Ouvert aux échanges sur un projet data ou IA, une collaboration ou une opportunité.</p>
+        <a class="contact-mail" href="mailto:kylliann.larcher@laplateforme.io">kylliann.larcher@laplateforme.io</a>
+        <div class="contact-links">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/kylliann-larcher" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn btn-ghost" href="https://github.com/kylliann-larcher" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn btn-ghost" href="https://drive.google.com/file/d/1zrbZZ27VoGCTMLfP-KUdMWd26AX4X3uR/view?usp=sharing" target="_blank" rel="noopener noreferrer">CV</a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer container">
-    <small>© 2025 Kylliann Larcher — Data & IA</small>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <small>© <span id="year">2026</span> Kylliann Larcher</small>
+      <a href="#top">Haut de page ↑</a>
+    </div>
   </footer>
+
   <script src="js/script.js"></script>
+  <script src="js/glossary.js"></script>
 </body>
 </html>

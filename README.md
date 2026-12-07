@@ -1,27 +1,31 @@
-# Portfolio — Kylliann Larcher
+# Portfolio · Kylliann Larcher
 
-Version optimisée (HTML/CSS/JS) — prête pour déploiement (Vercel/Netlify).
+Site statique (HTML, CSS, JavaScript sans dépendance), en ligne sur Vercel : https://portefolio-weld-six.vercel.app
 
-## Points clés
-- ✅ Hero modernisé + double CTA
-- ✅ Cartes projets avec tags + états hover
-- ✅ Dark/Light mode (persistant)
-- ✅ Meta SEO + Open Graph
-- ✅ Performances : images WebP + lazy loading
-- ✅ Accessibilité : skip link, aria-labels
+## Contenu
+
+- **Projets à la une** : ai-eval-lab, CarOutremer, Atelier-IA, production vidéo automatisée.
+- **Labo** : projets d'algorithmique, de data et d'applications, filtrables par catégorie.
+- **En ce moment** : la série LinkedIn sur les goulots d'étranglement de l'IA.
+- Compétences, parcours, contact.
+
+## Fonctionnalités
+
+- Thème clair / sombre (suit le système, choix mémorisé)
+- Navigation active au défilement, menu mobile
+- Animations d'apparition (désactivées si `prefers-reduced-motion`)
+- Responsive jusqu'à 360 px
 
 ## Lancer en local
-Ouvrez `index.html` dans votre navigateur.
-(Optionnel) Servez avec un petit serveur HTTP :
+
 ```bash
 python -m http.server 8080
 ```
 
-## Déploiement
-- **Vercel** : importez le repo → project type *Other*, output `index.html`.
-- **Netlify** : *New site from Git* → *drag & drop* du dossier.
+puis ouvrir http://localhost:8080.
 
-## Personnalisation
-- Remplacez `img/profile.webp` par votre photo (380×380 conseillé).
-- Éditez les projets (liens GitHub/Demo) dans `index.html`.
-- Ajustez la palette dans `styles/styles.css` (variables CSS).
+## Modifier
+
+- Projets : `index.html` (sections `#projets` et `#labo`). Pour le filtre, chaque carte du labo porte `data-cat="algo|data|app"`.
+- Couleurs et polices : variables CSS en haut de `styles/styles.css`.
+- Photo : `img/profile.webp` (format carré).
