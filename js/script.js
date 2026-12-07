@@ -34,9 +34,14 @@ const revealObs = new IntersectionObserver(
     entries.forEach((e) => {
       if (e.isIntersecting) {
         e.target.classList.add('is-visible');
-        // la voiture de la carte CarOutremer démarre en même temps que les animations CSS
+        // les animations SVG (voiture CarOutremer, messages du Brain) démarrent avec les animations CSS
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          e.target.querySelectorAll('animateMotion').forEach((a) => a.beginElement());
+          const smil = e.target.querySelectorAll('animateMotion, animate, animateTransform');
+          if (smil.length) {
+            // même instant de départ pour le CSS et le SVG : les deux restent synchronisés
+            e.target.getAnimations({ subtree: true }).forEach((a) => { a.currentTime = 0; });
+            smil.forEach((a) => a.beginElement());
+          }
         }
         revealObs.unobserve(e.target);
       }

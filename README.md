@@ -4,7 +4,7 @@ Site statique (HTML, CSS, JavaScript sans dépendance), en ligne sur Vercel : ht
 
 ## Contenu
 
-- **Projets à la une** : production vidéo automatisée, CarOutremer, Atelier-IA.
+- **Projets à la une** : Brain (second cerveau pour deux IA), production vidéo automatisée, CarOutremer, Atelier-IA.
 - **Labo** : projets d'algorithmique, de data et d'applications, filtrables par catégorie.
 - Compétences, parcours, contact.
 

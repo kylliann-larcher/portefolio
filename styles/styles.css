@@ -275,18 +275,6 @@ html:not(.js) .typed-line { display: none; } /* sans JavaScript : première phra
 .is-visible .bar::before { transform: scaleX(1); }
 .chart-note { margin-top: 16px; font: .72rem var(--f-mono); color: var(--muted); }
 
-/* Carte (CarOutremer) */
-.map-booking {
-  position: absolute; right: 14px; bottom: 14px; width: 150px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px;
-  font-size: .78rem;
-}
-.mb-title { font-family: var(--f-display); font-weight: 700; margin-bottom: 6px; }
-.mb-row { display: flex; justify-content: space-between; color: var(--muted); }
-.mb-row span:last-child { color: var(--text); font-family: var(--f-mono); }
-.mb-ok { margin-top: 8px; font: 500 .72rem var(--f-mono); color: var(--ok); }
-.mb-ok::before { content: "✓ "; }
-
 /* Agents (Atelier-IA) */
 .agents { position: relative; width: 300px; height: 300px; }
 .agents::before {
@@ -309,37 +297,58 @@ html:not(.js) .typed-line { display: none; } /* sans JavaScript : première phra
   background: var(--accent); color: var(--accent-ink);
 }
 
-/* Pipeline (vidéo) */
-.pipeline { display: grid; gap: 10px; width: 100%; max-width: 300px; }
-.pipeline li {
-  display: flex; align-items: center; gap: 14px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-  padding: 12px 16px; font-weight: 600; box-shadow: var(--shadow);
-}
-.pipeline li span { font: .72rem var(--f-mono); color: var(--accent); }
-.pipeline li:nth-child(2) { border-color: var(--accent); }
-.pipeline li:nth-child(2)::after { content: "humain"; margin-left: auto; font: .68rem var(--f-mono); color: var(--accent); }
-
 /* ---------- Animations des projets phares ----------
    Elles démarrent quand le projet apparaît (.is-visible) et tournent en boucle. */
 
-/* Pipeline : chaque étape s'allume à tour de rôle, une barre suit l'avancement */
-.pipeline { position: relative; padding-bottom: 18px; }
-.pipeline li { transition: none; }
-.pipeline li:nth-child(1) { --i: 0; } .pipeline li:nth-child(2) { --i: 1; }
-.pipeline li:nth-child(3) { --i: 2; } .pipeline li:nth-child(4) { --i: 3; }
-.pipeline li:nth-child(5) { --i: 4; }
-.pipeline::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-radius: 4px;
-  background: linear-gradient(var(--accent), var(--accent)) 0 0 / 0% 100% no-repeat, var(--line);
+/* Production vidéo : pipeline + téléphone 9:16 (SMIL, boucle de 12 s, démarré par script.js) */
+.video-card {
+  position: relative; width: 100%; max-width: 460px; aspect-ratio: 4 / 3;
+  border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow);
+  background: var(--surface);
 }
-.is-visible .pipeline li { animation: pipe-step 7.5s ease-in-out infinite; animation-delay: calc(var(--i) * 1.5s); }
-.is-visible .pipeline::after { animation: pipe-progress 7.5s linear infinite; }
-@keyframes pipe-step {
-  0%, 18% { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--surface)); transform: translateX(8px); }
-  24%, 100% { transform: none; }
-}
-@keyframes pipe-progress { from { background-size: 0% 100%, auto; } to { background-size: 100% 100%, auto; } }
+.video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.video text { font-family: var(--f-mono); }
+.video .v-kicker { font-size: 8px; fill: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+.video .v-step-bg { fill: var(--surface-2); stroke: var(--line); }
+.video .v-step-on { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4; }
+.video .v-num { font-size: 8px; fill: var(--accent); }
+.video .v-label { font: 600 9.5px var(--f-body); fill: var(--text); }
+.video .v-sub { font-size: 6.8px; fill: var(--muted); }
+.video .v-sub-human { fill: var(--accent); }
+.video .v-done { fill: var(--ok); }
+.video .v-done-tick { fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.video .v-spin { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 4; stroke-linecap: round; }
+.video .v-track { fill: var(--line); }
+.video .v-fill { fill: var(--accent); }
+.video .v-phone { fill: #0b0d12; stroke: color-mix(in srgb, var(--text) 18%, var(--line)); stroke-width: 1; }
+.video .v-screen { fill: #11151d; }
+.video .v-notch { fill: #0b0d12; }
+.video .v-doc { fill: #f5f6f9; }
+.video .v-doc-h { font-size: 8px; font-weight: 600; fill: #0b1220; }
+.video .v-doc-rule { fill: var(--accent); }
+.video .v-doc-line { fill: #c9cfdb; }
+.video .v-stamp { fill: rgba(31, 154, 92, .1); stroke: #1f9a5c; stroke-width: 2; }
+.video .v-stamp-t { font: 700 11px var(--f-display); fill: #1f9a5c; }
+.video .v-stamp-s { font-size: 6.6px; fill: #1f9a5c; }
+.video .v-mic-bg { fill: rgba(123, 151, 255, .18); }
+.video .v-mic { fill: #7b97ff; }
+.video .v-mic-stand { fill: none; stroke: #7b97ff; stroke-width: 1.8; stroke-linecap: round; }
+.video .v-voice-t { font-size: 8px; fill: #c8cfdd; }
+.video .v-bar { fill: #7b97ff; }
+.video .v-time { font-size: 8px; fill: #8a94a7; }
+.video .v-sub-text { font: 700 8.4px var(--f-body); paint-order: stroke; stroke: rgba(0,0,0,.55); stroke-width: 3px; }
+.video .v-brand { fill: rgba(0,0,0,.45); }
+.video .v-brand-t { font-size: 5.6px; letter-spacing: .08em; fill: #f0e6d2; }
+.video .v-tl { fill: rgba(255,255,255,.25); }
+.video .v-tl-fill { fill: #ffd34d; }
+.video .v-ring-bg { fill: none; stroke: #2a3140; stroke-width: 4; }
+.video .v-ring { fill: none; stroke: #7b97ff; stroke-width: 4; stroke-linecap: round; }
+.video .v-ring-t { font: 700 11px var(--f-display); fill: #fff; }
+.video .v-ring-s { font-size: 7px; fill: #8a94a7; }
+.video .v-ready { fill: none; stroke: #5fd39a; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.video .v-pf { fill: #1b2130; stroke: #2a3140; }
+.video .v-pf-t { font: 600 8px var(--f-body); fill: #fff; }
+.video .v-pf-ok { font-size: 7px; fill: #5fd39a; }
 
 /* Graphique : les barres se remplissent, restent, puis se rejouent */
 .is-visible .bar::before { animation: bar-grow 8s cubic-bezier(.2,.7,.2,1) infinite; transition: none; }
@@ -352,78 +361,211 @@ html:not(.js) .typed-line { display: none; } /* sans JavaScript : première phra
 @keyframes bar-label { 0%, 10% { opacity: 0; } 18%, 86% { opacity: 1; } 94%, 100% { opacity: 0; } }
 @keyframes bar-glow { 0%, 30% { box-shadow: none; } 42% { box-shadow: 0 0 0 4px var(--accent-soft); } 56%, 100% { box-shadow: none; } }
 
-/* Carte (CarOutremer) : une île, des voitures avec leur prix, un trajet et une réservation */
+/* Carte (CarOutremer) : scène de 12 s.
+   Antilles -> clic sur la Martinique -> zoom -> prix -> Réserver -> client heureux -> trajet vers la plage.
+   L'état sans animation (avant apparition, ou mouvement réduit) est l'image finale, zoomée. */
 .map-card {
-  position: relative; width: 100%; max-width: 420px; aspect-ratio: 4 / 3;
+  position: relative; width: 100%; max-width: 460px; aspect-ratio: 4 / 3;
   border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow);
-  --sea: color-mix(in srgb, #3a8fb7 20%, var(--surface));
-  --land: color-mix(in srgb, #7fb36a 42%, var(--surface));
-  --hill: color-mix(in srgb, #4e8a45 48%, var(--surface));
+  --sea: color-mix(in srgb, #4f9fd1 16%, var(--surface));
+  --shelf: color-mix(in srgb, #4f9fd1 30%, var(--surface));
+  --land: color-mix(in srgb, #9cc58a 34%, var(--surface));
+  --relief: color-mix(in srgb, #4d8a4a 55%, var(--surface));
+  background: var(--sea);
 }
-.island { position: absolute; inset: 0; width: 100%; height: 100%; }
-.island .sea { fill: var(--sea); }
-.island .wave { fill: none; stroke: color-mix(in srgb, #3a8fb7 30%, var(--surface)); stroke-width: 1.2; stroke-linecap: round; }
-.island .shore { fill: none; stroke: color-mix(in srgb, #f3e3b5 70%, var(--surface)); stroke-width: 9; stroke-linejoin: round; }
-.island .land { fill: var(--land); }
-.island .hill { fill: var(--hill); opacity: .55; }
-.island .hill-top { opacity: .7; }
-.island .road { fill: none; stroke: var(--surface); stroke-width: 3.2; stroke-linecap: round; opacity: .9; }
-.island .road-thin { stroke-width: 2; }
-.island .route {
-  fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round;
-  stroke-dasharray: 100; stroke-dashoffset: 0;
-}
-.island .car-halo { fill: var(--accent-soft); }
-.island .car-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.scene text { font-family: var(--f-mono); }
+.scene .sea { fill: var(--sea); }
+.scene .wave { fill: none; stroke: var(--shelf); stroke-width: 1; stroke-linecap: round; opacity: .5; }
+.scene .shelf { fill: none; stroke: var(--shelf); stroke-linejoin: round; }
+.scene .shelf-3 { opacity: .25; } .scene .shelf-2 { opacity: .4; } .scene .shelf-1 { opacity: .7; }
+.scene .land { fill: var(--land); }
+.scene .relief-1 { stop-color: var(--relief); stop-opacity: .55; }
+.scene .relief-0 { stop-color: var(--relief); stop-opacity: 0; }
+.scene .coast { fill: none; stroke: color-mix(in srgb, var(--text) 22%, var(--land)); stroke-width: .8; }
+.scene .road { fill: none; stroke: var(--surface); stroke-linecap: round; stroke-linejoin: round; }
+.scene .road-main { stroke-width: 2.6; } .scene .road-minor { stroke-width: 1.5; opacity: .85; }
+.scene .geo { transform-box: view-box; transform-origin: 0 0; }
 
-.map-search {
-  position: absolute; left: 12px; top: 12px; z-index: 2;
-  display: flex; align-items: center; gap: 8px; padding: 7px 12px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
-  font: 500 .72rem var(--f-mono); box-shadow: 0 8px 20px -12px rgba(0,0,0,.4);
-}
-.map-search .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-.compass {
-  position: absolute; right: 12px; top: 12px; z-index: 2; width: 26px; height: 26px;
-  display: grid; place-items: center; border-radius: 50%;
-  background: var(--surface); border: 1px solid var(--line); font: 600 .62rem var(--f-mono); color: var(--muted);
-}
-.price {
-  position: absolute; left: var(--x); top: var(--y); z-index: 2;
-  transform: translate(-50%, -100%); padding: 3px 8px; border-radius: 999px;
-  background: var(--surface); color: var(--text); border: 1px solid var(--line);
-  font: 600 .68rem var(--f-mono); white-space: nowrap; box-shadow: 0 6px 14px -8px rgba(0,0,0,.45);
-}
-.price::after {
-  content: ""; position: absolute; left: 50%; bottom: -4px; width: 7px; height: 7px;
-  background: inherit; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
-  transform: translateX(-50%) rotate(45deg);
-}
-.price-hot { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.price-hot::after { border-color: var(--accent); }
-.me {
-  position: absolute; left: var(--x); top: var(--y); z-index: 2; width: 12px; height: 12px;
-  transform: translate(-50%, -50%); border-radius: 50%;
-  background: var(--surface); border: 3px solid var(--accent);
-}
-.map-booking { z-index: 3; }
+.scene .overview { opacity: 0; }
+.scene .ov-name { font: 600 9px var(--f-body); fill: var(--text); paint-order: stroke; stroke: var(--sea); stroke-width: 3px; }
+.scene .ov-mq { fill: var(--accent); }
+.scene .ov-focus { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.scene .ov-hint { font-size: 7.5px; fill: var(--muted); }
 
-.is-visible .price { animation: price-pop 8s cubic-bezier(.3,1.4,.5,1) infinite; animation-delay: calc(var(--i) * .12s); }
-.is-visible .price-hot { animation: price-pop 8s cubic-bezier(.3,1.4,.5,1) infinite, price-hot 8s ease infinite; animation-delay: .24s, 0s; }
-.is-visible .me { animation: me-pulse 2s ease-in-out infinite; }
-.is-visible .island .route { animation: route-draw 8s linear infinite; }
-.is-visible .map-booking { animation: booking-in 8s ease infinite; }
-.is-visible .mb-ok { animation: booking-ok 8s ease infinite; }
-@keyframes price-pop { 0% { opacity: 0; translate: 0 8px; } 6%, 90% { opacity: 1; translate: 0 0; } 97%, 100% { opacity: 0; translate: 0 0; } }
-@keyframes price-hot {
-  0%, 38% { background: var(--surface); color: var(--text); border-color: var(--line); scale: 1; }
-  44%, 90% { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); scale: 1.15; }
-  97%, 100% { scale: 1; }
+.scene .peak { fill: color-mix(in srgb, var(--text) 45%, var(--land)); }
+.scene .peak-label { font-size: 7px; font-style: italic; fill: var(--muted); }
+.scene .city circle { fill: var(--surface); stroke: color-mix(in srgb, var(--text) 55%, var(--surface)); stroke-width: 1; }
+.scene .city text { font-size: 7.2px; fill: color-mix(in srgb, var(--text) 75%, var(--surface)); paint-order: stroke; stroke: var(--land); stroke-width: 2.5px; }
+.scene .route { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 0; }
+.scene .beach-bg { fill: #f2b84b; }
+.scene .beach-icon { fill: #fff; stroke: #fff; stroke-width: 1.1; stroke-linecap: round; }
+.scene .beach-label { font-size: 7.2px; font-weight: 600; fill: color-mix(in srgb, #b7791f 80%, var(--text)); paint-order: stroke; stroke: var(--sea); stroke-width: 2.5px; }
+.scene .pin { transform-box: fill-box; transform-origin: 50% 100%; }
+.scene .pin rect { fill: var(--surface); stroke: var(--line); stroke-width: .8; }
+.scene .pin path { fill: var(--surface); }
+.scene .pin text { font-size: 8.5px; font-weight: 600; fill: var(--text); }
+.scene .pin-hot rect, .scene .pin-hot path { fill: var(--accent); stroke: var(--accent); }
+.scene .pin-hot text { fill: var(--accent-ink); }
+.scene .car { opacity: 0; }
+.scene .car-body { fill: var(--text); stroke: var(--surface); stroke-width: 1.2; }
+.scene .car-glass { fill: var(--surface); opacity: .85; }
+.scene .car-light { fill: #ffd34d; }
+
+.scene .chip rect { fill: var(--surface); stroke: var(--line); }
+.scene .chip-dot { fill: var(--accent); }
+.scene .chip text { font-size: 7.6px; font-weight: 500; fill: var(--text); }
+.scene .chip-a { opacity: 0; }
+
+.scene .client { opacity: 0; transform-box: fill-box; transform-origin: 0 50%; }
+.scene .client-bg { fill: color-mix(in srgb, #f2b84b 70%, var(--surface)); }
+.scene .client-eye { fill: #3b2a12; }
+.scene .client-smile { fill: none; stroke: #3b2a12; stroke-width: 1.8; stroke-linecap: round; }
+.scene .bubble { fill: var(--surface); stroke: var(--line); stroke-width: .8; }
+.scene .bubble-text { font: 600 8px var(--f-body); fill: var(--text); }
+.scene .bubble-stars { font-size: 8.5px; fill: #f2b84b; letter-spacing: 1px; }
+
+.scene .offer { transform-box: fill-box; transform-origin: center; }
+.scene .offer-bg { fill: var(--surface); stroke: var(--line); }
+.scene .offer-title { font: 700 10.5px var(--f-display); fill: var(--text); }
+.scene .offer-sub { font-size: 7.4px; fill: var(--muted); }
+.scene .offer-total { font-size: 8.4px; font-weight: 600; fill: var(--text); }
+.scene .btn { transform-box: fill-box; transform-origin: center; }
+.scene .btn-bg { fill: var(--accent); }
+.scene .btn text { font: 600 9px var(--f-body); fill: var(--accent-ink); }
+.scene .btn-b { opacity: 0; }
+
+.scene .ripple { fill: none; stroke: var(--accent); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.scene .cursor { opacity: 0; }
+.scene .cursor path { fill: var(--text); stroke: var(--surface); stroke-width: 1.3; stroke-linejoin: round; }
+
+/* ---- chorégraphie ---- */
+.is-visible .scene .sc { animation: sc-loop 12s linear infinite; }
+.is-visible .scene .geo { animation: sc-zoom 12s infinite; }
+.is-visible .scene .overview { animation: sc-overview 12s ease infinite; }
+.is-visible .scene .ov-focus { animation: sc-focus 12s ease-out infinite; }
+.is-visible .scene .zoomed { animation: sc-zoomed 12s ease infinite; }
+.is-visible .scene .pin { animation: sc-pin 12s cubic-bezier(.3,1.5,.5,1) infinite; animation-delay: calc(var(--i) * .08s); }
+.is-visible .scene .pin-hot { animation-name: sc-pin-hot; animation-delay: .24s; }
+.is-visible .scene .pin-hot rect, .is-visible .scene .pin-hot path { animation: sc-hot-fill 12s step-end infinite; }
+.is-visible .scene .pin-hot text { animation: sc-hot-text 12s step-end infinite; }
+.is-visible .scene .route { animation: sc-route 12s linear infinite; }
+.is-visible .scene .car { animation: sc-car 12s linear infinite; }
+.is-visible .scene .chip-a { animation: sc-chip-a 12s ease infinite; }
+.is-visible .scene .chip-b { animation: sc-chip-b 12s ease infinite; }
+.is-visible .scene .offer { animation: sc-offer 12s cubic-bezier(.2,.8,.2,1) infinite; }
+.is-visible .scene .btn { animation: sc-btn 12s ease infinite; }
+.is-visible .scene .btn-bg { animation: sc-btn-bg 12s step-end infinite; }
+.is-visible .scene .btn-a { animation: sc-btn-a 12s step-end infinite; }
+.is-visible .scene .btn-b { animation: sc-btn-b 12s step-end infinite; }
+.is-visible .scene .client { animation: sc-client 12s cubic-bezier(.3,1.4,.5,1) infinite; }
+.is-visible .scene .client-smile { animation: sc-smile 12s ease infinite; }
+.is-visible .scene .ripple { animation: sc-ripple 12s ease-out infinite; }
+.is-visible .scene .rp-1 { animation-delay: 1.68s; }
+.is-visible .scene .rp-2 { animation-delay: 5.04s; }
+.is-visible .scene .rp-3 { animation-delay: 6.48s; }
+.is-visible .scene .cursor { animation: sc-cursor 12s ease-in-out infinite; }
+
+@keyframes sc-loop { 0% { opacity: 0; } 3%, 93% { opacity: 1; } 99%, 100% { opacity: 0; } }
+@keyframes sc-zoom {
+  0%, 16% { transform: translate(202.3px, 213.8px) scale(.243); animation-timing-function: cubic-bezier(.65,0,.25,1); }
+  28%, 99% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(202.3px, 213.8px) scale(.243); }
 }
-@keyframes me-pulse { 0%, 100% { box-shadow: 0 0 0 0 var(--accent-soft); } 50% { box-shadow: 0 0 0 9px var(--accent-soft); } }
-@keyframes route-draw { 0%, 14% { stroke-dashoffset: 100; opacity: 1; } 40%, 90% { stroke-dashoffset: 0; opacity: 1; } 97%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes booking-in { 0%, 42% { opacity: 0; translate: 0 14px; } 50%, 90% { opacity: 1; translate: 0 0; } 97%, 100% { opacity: 0; translate: 0 0; } }
-@keyframes booking-ok { 0%, 58% { opacity: 0; } 64%, 90% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes sc-overview { 0%, 16% { opacity: 1; } 21%, 100% { opacity: 0; } }
+@keyframes sc-focus { 0%, 13% { opacity: 0; transform: scale(1.4); } 15% { opacity: 1; transform: scale(1); } 20%, 100% { opacity: 0; transform: scale(.8); } }
+@keyframes sc-zoomed { 0%, 27% { opacity: 0; } 32%, 100% { opacity: 1; } }
+@keyframes sc-pin { 0%, 29% { opacity: 0; transform: translateY(6px) scale(.5); } 33%, 41% { opacity: 1; transform: none; } 45%, 100% { opacity: .45; transform: scale(.92); } }
+@keyframes sc-pin-hot { 0%, 29% { opacity: 0; transform: translateY(6px) scale(.5); } 33%, 41% { opacity: 1; transform: none; } 44%, 100% { opacity: 1; transform: scale(1.22); } }
+@keyframes sc-hot-fill { 0% { fill: var(--surface); stroke: var(--line); } 42.5% { fill: var(--accent); stroke: var(--accent); } }
+@keyframes sc-hot-text { 0% { fill: var(--text); } 42.5% { fill: var(--accent-ink); } }
+@keyframes sc-route { 0%, 63% { stroke-dashoffset: 100; } 88%, 100% { stroke-dashoffset: 0; } }
+@keyframes sc-car { 0%, 62% { opacity: 0; } 63.5%, 100% { opacity: 1; } }
+@keyframes sc-chip-a { 0%, 18% { opacity: 1; } 22%, 100% { opacity: 0; } }
+@keyframes sc-chip-b { 0%, 20% { opacity: 0; } 24%, 100% { opacity: 1; } }
+@keyframes sc-offer { 0%, 44% { opacity: 0; transform: translateY(10px) scale(.96); } 48.5%, 100% { opacity: 1; transform: none; } }
+@keyframes sc-btn { 0%, 53.5% { transform: none; } 54.5% { transform: scale(.93); } 56%, 100% { transform: none; } }
+@keyframes sc-btn-bg { 0% { fill: var(--accent); } 55% { fill: var(--ok); } }
+@keyframes sc-btn-a { 0% { opacity: 1; } 55% { opacity: 0; } }
+@keyframes sc-btn-b { 0% { opacity: 0; } 55% { opacity: 1; } }
+@keyframes sc-client { 0%, 58% { opacity: 0; transform: scale(.7); } 62%, 100% { opacity: 1; transform: none; } }
+@keyframes sc-smile { 0%, 60% { d: path("M261 70 Q268 70 275 70"); } 64%, 100% { d: path("M261 68.5 Q268 76 275 68.5"); } }
+@keyframes sc-ripple { 0% { opacity: .7; transform: scale(.3); } 5% { opacity: 0; transform: scale(1.7); } 100% { opacity: 0; transform: scale(1.7); } }
+@keyframes sc-cursor {
+  0% { opacity: 0; transform: translate(352px, 118px); }
+  3% { opacity: 1; transform: translate(352px, 118px); }
+  13% { transform: translate(234.4px, 250.2px); }
+  14% { transform: translate(234.4px, 250.2px) scale(.88); }
+  15.5%, 20% { transform: translate(234.4px, 250.2px); }
+  30% { transform: translate(300px, 112px); }
+  40% { transform: translate(189.6px, 144.9px); }
+  41.5% { transform: translate(189.6px, 144.9px) scale(.88); }
+  43%, 46% { transform: translate(189.6px, 144.9px); }
+  52% { transform: translate(320px, 195px); }
+  53.5% { transform: translate(320px, 195px) scale(.88); }
+  55%, 58% { opacity: 1; transform: translate(320px, 195px); }
+  63%, 100% { opacity: 0; transform: translate(362px, 250px); }
+}
+
+/* Brain : deux IA reliées autour d'une mémoire commune (boucle de 10 s, particules en SMIL démarrées par script.js) */
+.brain-card {
+  position: relative; width: 100%; max-width: 460px; aspect-ratio: 4 / 3;
+  border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow);
+  background:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--text) 14%, transparent) 1px, transparent 0) 0 0 / 16px 16px,
+    var(--surface);
+}
+.brain { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.brain text { font-family: var(--f-mono); }
+.brain .b-live text { font-size: 8px; fill: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.brain .b-live-dot { fill: var(--ok); }
+.brain .b-link { fill: none; stroke: var(--line); stroke-width: 1.6; }
+.brain .b-link-ai { stroke: color-mix(in srgb, var(--accent) 45%, var(--line)); stroke-width: 2; stroke-dasharray: 4 4; }
+.brain .b-fam circle { fill: var(--surface); stroke: color-mix(in srgb, var(--text) 30%, var(--line)); stroke-width: 1.4; }
+.brain .b-fam .b-hl { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.brain .bf-code .b-hl { fill: var(--surface-2); stroke: var(--text); }
+.brain .bf-tests .b-hl { fill: var(--surface); stroke: var(--ok); }
+.brain .b-fam text { font-size: 8.4px; fill: var(--muted); }
+.brain .b-tests-ok { fill: none; stroke: var(--ok); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.brain .b-you circle:first-child { fill: var(--surface-2); stroke: var(--line); stroke-width: 1.2; }
+.brain .b-you-ico { fill: var(--muted); }
+.brain .b-you text { font-size: 9px; font-weight: 600; fill: var(--text); }
+.brain .b-ring { fill: none; stroke-width: 1.5; stroke-dasharray: 3 5; transform-box: fill-box; transform-origin: center; }
+.brain .b-claude .b-ring { stroke: var(--accent); }
+.brain .b-codex .b-ring { stroke: var(--text); }
+.brain .b-claude .b-core { fill: var(--accent); }
+.brain .b-codex .b-core { fill: var(--text); }
+.brain .b-ai-name { font: 700 10px var(--f-display); }
+.brain .b-claude .b-ai-name { fill: var(--accent-ink); }
+.brain .b-codex .b-ai-name { fill: var(--bg); }
+.brain .b-ai-role { font-size: 7.6px; fill: var(--muted); }
+
+.brain .b-check circle { fill: var(--ok); }
+.brain .b-check path { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.brain .b-pt { stroke: var(--surface); stroke-width: 1.2; }
+.brain .pt-you { fill: var(--muted); }
+.brain .pt-claude { fill: var(--accent); }
+.brain .pt-codex { fill: var(--text); }
+.brain .b-badge rect { stroke-width: 1; }
+.brain .bd-claude rect { fill: var(--accent); stroke: var(--accent); }
+.brain .bd-claude text { fill: var(--accent-ink); }
+.brain .bd-codex rect { fill: var(--text); stroke: var(--text); }
+.brain .bd-codex text { fill: var(--bg); }
+.brain .b-badge text { font-size: 8px; font-weight: 600; }
+.brain .b-log rect { fill: var(--surface-2); stroke: var(--line); }
+.brain .b-log-dot { fill: var(--accent); }
+.brain .b-cap { font-size: 8.6px; fill: var(--text); }
+
+.is-visible .brain .b-live-dot { animation: b-blink 1.6s ease-in-out infinite; }
+.is-visible .brain .b-you circle:first-child { animation: b-you 10s ease infinite; }
+.is-visible .brain .b-codex .b-ring { animation: spin 3s linear infinite; }
+.is-visible .brain .bl-plan { animation: b-flow 1s linear infinite; }
+.is-visible .brain .bl-diff { animation: b-flow 1s linear infinite reverse; }
+@keyframes b-blink { 50% { opacity: .25; } }
+@keyframes b-flow { to { stroke-dashoffset: -8; } }
+@keyframes b-you { 0%, 1% { stroke: var(--line); } 3%, 12% { stroke: var(--muted); stroke-width: 2.4; } 16%, 100% { stroke: var(--line); stroke-width: 1.2; } }
+.brain .b-core { transform-box: fill-box; transform-origin: center; }
+
 
 /* Agents : un message fait le tour du bus et allume chaque agent qu'il atteint */
 .orbit {
@@ -440,22 +582,14 @@ html:not(.js) .typed-line { display: none; } /* sans JavaScript : première phra
 }
 @keyframes bus-beat { 0%, 100% { box-shadow: 0 0 0 0 var(--accent-soft); } 50% { box-shadow: 0 0 0 10px var(--accent-soft); } }
 
-@media (max-width: 480px) {
-  .map-booking { width: 112px; right: 8px; bottom: 8px; padding: 8px 10px; font-size: .66rem; }
-  .mb-title { margin-bottom: 3px; }
-  .mb-ok { margin-top: 4px; font-size: .64rem; }
-  .map-search { left: 8px; top: 8px; padding: 5px 10px; font-size: .64rem; }
-  .compass { right: 8px; top: 8px; }
-  .price { font-size: .6rem; padding: 2px 6px; }
+  .map-search { right: 8px; top: 8px; padding: 5px 10px; font-size: .62rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .is-visible .pipeline li, .is-visible .pipeline::after, .is-visible .bar b,
-  .is-visible .price, .is-visible .price-hot, .is-visible .me, .is-visible .island .route, .is-visible .map-booking,
-  .is-visible .mb-ok, .is-visible .orbit, .is-visible .agent, .is-visible .bus,
+  .is-visible .bar b,
+  .is-visible .scene *, .is-visible .brain *, .is-visible .orbit, .is-visible .agent, .is-visible .bus,
   .agents::before { animation: none; }
   .is-visible .bar::before { animation: none; transform: scaleX(1); }
-  .pipeline::after { background-size: 100% 100%, auto; }
 }
 
 /* ---------- Filtres & grille ---------- */
