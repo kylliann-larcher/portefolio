@@ -275,27 +275,7 @@ html:not(.js) .typed-line { display: none; } /* sans JavaScript : première phra
 .is-visible .bar::before { transform: scaleX(1); }
 .chart-note { margin-top: 16px; font: .72rem var(--f-mono); color: var(--muted); }
 
-/* Agents (Atelier-IA) */
-.agents { position: relative; width: 300px; height: 300px; }
-.agents::before {
-  content: ""; position: absolute; inset: 30px; border-radius: 50%;
-  border: 1.5px dashed color-mix(in srgb, var(--accent) 60%, transparent);
-  animation: spin 40s linear infinite;
-}
 @keyframes spin { to { transform: rotate(360deg); } }
-.agent {
-  --r: 120px;
-  position: absolute; left: 50%; top: 50%;
-  transform: translate(-50%, -50%) rotate(calc(var(--a) * 60deg - 90deg)) translate(var(--r)) rotate(calc(var(--a) * -60deg + 90deg));
-  font: 500 .74rem var(--f-mono); padding: 7px 12px; border-radius: 999px;
-  background: var(--surface); border: 1px solid var(--line); white-space: nowrap; box-shadow: var(--shadow);
-}
-.bus {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  font: 500 .74rem var(--f-mono); border-radius: 50%;
-  width: 96px; height: 96px; display: grid; place-items: center; text-align: center;
-  background: var(--accent); color: var(--accent-ink);
-}
 
 /* ---------- Animations des projets phares ----------
    Elles démarrent quand le projet apparaît (.is-visible) et tournent en boucle. */
@@ -567,28 +547,50 @@ html:not(.js) .typed-line { display: none; } /* sans JavaScript : première phra
 .brain .b-core { transform-box: fill-box; transform-origin: center; }
 
 
-/* Agents : un message fait le tour du bus et allume chaque agent qu'il atteint */
-.orbit {
-  position: absolute; inset: 30px; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle at 50% 0, var(--accent) 0 5px, transparent 6px);
+/* Atelier-IA : spécification -> six agents reliés par un bus pub/sub -> projet généré (SMIL, boucle de 14 s) */
+.atelier-card {
+  position: relative; width: 100%; max-width: 460px; aspect-ratio: 4 / 3;
+  border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow);
+  background:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--text) 14%, transparent) 1px, transparent 0) 0 0 / 16px 16px,
+    var(--surface);
 }
-.agent { transition: none; }
-.is-visible .orbit { animation: spin 6s linear infinite; }
-.is-visible .agent { animation: agent-on 6s ease-out infinite; animation-delay: calc(var(--a) * 1s); }
-.is-visible .bus { animation: bus-beat 1s ease-in-out infinite; }
-@keyframes agent-on {
-  0% { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
-  14%, 100% { border-color: var(--line); color: var(--text); background: var(--surface); }
-}
-@keyframes bus-beat { 0%, 100% { box-shadow: 0 0 0 0 var(--accent-soft); } 50% { box-shadow: 0 0 0 10px var(--accent-soft); } }
-
-  .map-search { right: 8px; top: 8px; padding: 5px 10px; font-size: .62rem; }
-}
+.atelier { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.atelier text { font-family: var(--f-mono); }
+.atelier .at-card { fill: var(--surface); stroke: var(--line); }
+.atelier .at-kicker { font-size: 7.4px; fill: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.atelier .at-spec-t { font-size: 7.6px; fill: var(--text); }
+.atelier .at-send { fill: var(--surface-2); stroke: var(--line); }
+.atelier .at-send-on { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.4; }
+.atelier .at-send-t { font-size: 7px; font-weight: 600; fill: var(--text); }
+.atelier .at-bus { stroke: var(--accent); stroke-width: 6; stroke-linecap: round; opacity: .18; }
+.atelier .at-bus-flow { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 3 5; }
+.atelier .at-stub { stroke: var(--line); stroke-width: 1.4; }
+.atelier .at-joint { fill: var(--accent); }
+.atelier .at-pill { fill: var(--surface); stroke: color-mix(in srgb, var(--text) 25%, var(--line)); stroke-width: 1.1; }
+.atelier .at-pill-on { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.8; }
+.atelier .at-name { font-size: 6.6px; font-weight: 500; fill: var(--text); }
+.atelier .at-msg { fill: var(--accent); stroke: var(--surface); stroke-width: 1.2; }
+.atelier .at-warn { fill: #f2a33a; }
+.atelier .at-warn-t, .atelier .at-ok-t { font-size: 6.6px; font-weight: 600; fill: var(--surface); }
+.atelier .at-ok, .atelier .at-done { fill: var(--ok); }
+.atelier .at-file { fill: var(--surface-2); stroke: var(--line); }
+.atelier .at-file-ok { stroke: var(--ok); }
+.atelier .at-file-ico { fill: var(--accent); opacity: .7; }
+.atelier .at-file-t { font-size: 6.3px; fill: var(--text); }
+.atelier .at-done-t { font-size: 7.4px; font-weight: 600; fill: var(--surface); }
+.atelier .at-live { fill: var(--ok); }
+.atelier .at-line { font-size: 7px; fill: var(--text); }
+.atelier .at-who { fill: var(--accent); font-weight: 600; }
+.atelier .at-log rect { fill: var(--surface-2); stroke: var(--line); }
+.atelier .at-log-dot { fill: var(--accent); }
+.atelier .at-cap { font-size: 8.6px; fill: var(--text); }
+.is-visible .atelier .at-bus-flow { animation: b-flow 1s linear infinite; }
+.is-visible .atelier .at-log-dot, .is-visible .atelier .at-live { animation: b-blink 1.6s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   .is-visible .bar b,
-  .is-visible .scene *, .is-visible .brain *, .is-visible .orbit, .is-visible .agent, .is-visible .bus,
-  .agents::before { animation: none; }
+  .is-visible .scene *, .is-visible .brain *, .is-visible .atelier * { animation: none; }
   .is-visible .bar::before { animation: none; transform: scaleX(1); }
 }
 
@@ -733,7 +735,6 @@ html:not(.js) .typed-line { display: none; } /* sans JavaScript : première phra
   .feature-visual { padding: 24px 16px; }
   .grid { grid-template-columns: 1fr; }
   .timeline li { grid-template-columns: 1fr; gap: 6px; }
-  .agents { transform: scale(.85); }
 }
 
 @media (max-width: 480px) {
