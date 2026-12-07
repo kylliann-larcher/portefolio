@@ -9,7 +9,7 @@
   <meta property="og:description" content="L'IA est en train de tout changer. Je compte bien en faire partie.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="img/profile.webp">
-  <meta name="theme-color" content="#0e0f11">
+  <meta name="theme-color" content="#0a0d14">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -86,7 +86,6 @@
         <div><dt>Alternance</dt><dd>TechnicAtome<span>2025 → 2027</span></dd></div>
         <div><dt>Formation</dt><dd>Bachelor Data & IA<span>La Plateforme_</span></dd></div>
         <div><dt>En production</dt><dd><a href="https://caroutremer.com" target="_blank" rel="noopener noreferrer">caroutremer.com</a><span>Plateforme web</span></dd></div>
-        <div><dt>En ce moment</dt><dd>Série LinkedIn<span>Les goulots de l'IA</span></dd></div>
       </dl>
     </section>
 
@@ -95,7 +94,7 @@
       <div class="section-head">
         <p class="kicker">01 / Projets à la une</p>
         <h2>Ce que je montre en premier</h2>
-        <p class="section-intro">Quatre projets qui couvrent ce que je sais faire : évaluer de l'IA, l'orchestrer, la mettre dans un produit, et livrer une application complète.</p>
+        <p class="section-intro">Trois projets qui couvrent ce que je sais faire : automatiser avec l'IA, l'orchestrer, et livrer une application complète.</p>
       </div>
 
       <div class="featured">
@@ -127,43 +126,6 @@
           </div>
         </article>
 
-        <!-- ai-eval-lab -->
-        <article class="feature reveal">
-          <div class="feature-body">
-            <p class="feature-meta"><span>Oct. 2026 · IA · Évaluation</span><span class="badge badge-open">Open source</span></p>
-            <h3>ai-eval-lab</h3>
-            <p class="feature-pitch">Évaluer un modèle d'IA, c'est souvent là que tout coince. Deux pièges démontrés avec du code qui tourne en quelques secondes, sans GPU ni clé API.</p>
-            <ul class="points">
-              <li><strong>Le piège de l'<span class="term" tabindex="0" data-term="accuracy">accuracy</span></strong> sur des anomalies rares (1 %) : trois modèles à 98–99,6 % d'accuracy, mais un <span class="term" tabindex="0" data-term="rappel">rappel</span> qui va de 0 % à 83 %.</li>
-              <li><strong>L'évaluation d'un <span class="term" tabindex="0" data-term="rag">RAG</span></strong> : <span class="term" tabindex="0" data-term="recallk">recall@k</span>, <span class="term" tabindex="0" data-term="mrr">MRR</span>, <span class="term" tabindex="0" data-term="regression">régressions</span> question par question entre deux versions.</li>
-              <li><strong>Un juge automatique calibré</strong> sur des annotations manuelles (<span class="term" tabindex="0" data-term="kappa">kappa de Cohen</span> 0,83), avec <span class="term" tabindex="0" data-term="juge-llm">juge LLM</span> optionnel.</li>
-            </ul>
-            <ul class="stack"><li>Python</li><li>scikit-learn</li><li>pytest</li><li>GitHub Actions</li><li>RAG</li></ul>
-            <div class="links">
-              <a class="link-arrow" href="https://github.com/kylliann-larcher/ai-eval-lab" target="_blank" rel="noopener noreferrer">Voir le code</a>
-            </div>
-          </div>
-          <div class="feature-visual" aria-hidden="true">
-            <div class="chart">
-              <p class="chart-title">Même accuracy, rappel très différent</p>
-              <div class="chart-legend"><span class="lg lg-acc">Accuracy</span><span class="lg lg-rec">Rappel</span></div>
-              <div class="chart-row">
-                <span class="chart-label">Toujours « normal »</span>
-                <div class="bars"><span class="bar acc" style="--v:99"><b>99,0 %</b></span><span class="bar rec" style="--v:0"><b>0 %</b></span></div>
-              </div>
-              <div class="chart-row">
-                <span class="chart-label">Isolation Forest</span>
-                <div class="bars"><span class="bar acc" style="--v:98"><b>98,0 %</b></span><span class="bar rec" style="--v:6.7"><b>6,7 %</b></span></div>
-              </div>
-              <div class="chart-row">
-                <span class="chart-label">Gradient boosting pondéré</span>
-                <div class="bars"><span class="bar acc" style="--v:99.6"><b>99,6 %</b></span><span class="bar rec is-high" style="--v:83.3"><b>83,3 %</b></span></div>
-              </div>
-              <p class="chart-note">6 000 points de test, dont 60 anomalies.</p>
-            </div>
-          </div>
-        </article>
-
         <!-- CarOutremer -->
         <article class="feature reveal">
           <div class="feature-body">
@@ -183,12 +145,35 @@
           </div>
           <div class="feature-visual visual-map" aria-hidden="true">
             <div class="map-card">
-              <div class="map-grid"></div>
-              <span class="pin" style="--x:22%;--y:38%"></span>
-              <span class="pin" style="--x:30%;--y:52%"></span>
-              <span class="pin pin-hot" style="--x:58%;--y:44%"></span>
-              <span class="pin" style="--x:74%;--y:62%"></span>
-              <span class="pin" style="--x:84%;--y:30%"></span>
+              <svg class="island" viewBox="0 0 400 300" preserveAspectRatio="none">
+                <defs>
+                  <pattern id="waves" width="40" height="22" patternUnits="userSpaceOnUse">
+                    <path d="M2 12 q8 -6 16 0 t16 0" class="wave"/>
+                  </pattern>
+                </defs>
+                <rect class="sea" width="400" height="300"/>
+                <rect width="400" height="300" fill="url(#waves)"/>
+                <path class="shore" d="M70 150 C 60 110, 95 80, 140 78 C 175 76, 190 60, 225 62 C 270 64, 300 85, 318 115 C 335 142, 352 160, 340 190 C 328 222, 290 228, 262 240 C 230 254, 196 250, 170 236 C 140 220, 110 222, 88 200 C 72 186, 74 170, 70 150 Z"/>
+                <path class="land" d="M70 150 C 60 110, 95 80, 140 78 C 175 76, 190 60, 225 62 C 270 64, 300 85, 318 115 C 335 142, 352 160, 340 190 C 328 222, 290 228, 262 240 C 230 254, 196 250, 170 236 C 140 220, 110 222, 88 200 C 72 186, 74 170, 70 150 Z"/>
+                <path class="hill" d="M150 122 C 170 100, 215 96, 240 113 C 262 128, 252 158, 224 164 C 192 170, 160 160, 150 140 Z"/>
+                <path class="hill hill-top" d="M182 124 C 192 114, 214 114, 222 124 C 228 134, 216 144, 200 144 C 186 144, 176 134, 182 124 Z"/>
+                <path class="road" d="M92 168 C 88 130, 120 96, 160 92 C 200 88, 230 78, 270 90 C 305 102, 322 140, 322 175 C 320 205, 280 218, 240 228 C 200 236, 150 222, 120 205"/>
+                <path class="road" d="M110 170 C 150 150, 200 190, 250 150 C 275 130, 300 140, 320 160"/>
+                <path class="road road-thin" d="M200 186 C 205 205, 210 220, 214 232"/>
+                <path class="route" pathLength="100" d="M110 170 C 150 150, 200 190, 250 150"/>
+                <g class="car" transform="translate(110 170)">
+                  <circle r="8" class="car-halo"/><circle r="5" class="car-dot"/>
+                  <animateMotion begin="indefinite" dur="8s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1;0" keyTimes="0;0.14;0.40;0.97;1" path="M0 0 C 40 -20, 90 20, 140 -20"/>
+                </g>
+              </svg>
+              <p class="map-search"><span class="dot"></span>Martinique · 12 → 19 janv.</p>
+              <span class="compass">N</span>
+              <span class="price" style="--x:26%;--y:42%;--i:0">29 €</span>
+              <span class="price" style="--x:44%;--y:34%;--i:1">35 €</span>
+              <span class="price price-hot" style="--x:62.5%;--y:50%;--i:2">32 €</span>
+              <span class="price" style="--x:75%;--y:36%;--i:3">41 €</span>
+              <span class="price" style="--x:53%;--y:72%;--i:4">27 €</span>
+              <span class="me" style="--x:27.5%;--y:56.7%"></span>
               <div class="map-booking">
                 <p class="mb-title">Réservation</p>
                 <p class="mb-row"><span>Du</span><span>12 janv.</span></p>
@@ -220,6 +205,7 @@
               <span class="agent" style="--a:3">Developer</span>
               <span class="agent" style="--a:4">Reviewer</span>
               <span class="agent" style="--a:5">RAG</span>
+              <span class="orbit"></span>
               <span class="bus">bus pub/sub</span>
             </div>
           </div>
@@ -407,22 +393,6 @@
           <ul class="stack"><li>Python</li><li>Pygame</li></ul>
           <span class="card-arrow" aria-hidden="true">↗</span>
         </article>
-      </div>
-    </section>
-
-    <!-- ============ EN CE MOMENT ============ -->
-    <section class="section container">
-      <div class="now reveal">
-        <p class="kicker">En ce moment</p>
-        <h2>Une série sur les goulots d'étranglement de l'IA</h2>
-        <p>Je publie sur LinkedIn une série sur ce qui bloque un projet IA entre le prototype et la production : les données, l'évaluation, le coût et la latence, l'intégration. Chaque épisode s'accompagne de code publié sur GitHub. Le premier porte sur l'évaluation, avec <a href="https://github.com/kylliann-larcher/ai-eval-lab" target="_blank" rel="noopener noreferrer">ai-eval-lab</a>.</p>
-        <ol class="episodes">
-          <li class="is-done"><span>Publié</span>Évaluation</li>
-          <li><span>À venir</span>Données</li>
-          <li><span>À venir</span>Coût et latence</li>
-          <li><span>À venir</span>Intégration</li>
-        </ol>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/kylliann-larcher" target="_blank" rel="noopener noreferrer">Suivre la série sur LinkedIn</a>
       </div>
     </section>
 

@@ -4,9 +4,8 @@ Site statique (HTML, CSS, JavaScript sans dépendance), en ligne sur Vercel : ht
 
 ## Contenu
 
-- **Projets à la une** : ai-eval-lab, CarOutremer, Atelier-IA, production vidéo automatisée.
+- **Projets à la une** : production vidéo automatisée, CarOutremer, Atelier-IA.
 - **Labo** : projets d'algorithmique, de data et d'applications, filtrables par catégorie.
-- **En ce moment** : la série LinkedIn sur les goulots d'étranglement de l'IA.
 - Compétences, parcours, contact.
 
 ## Fonctionnalités

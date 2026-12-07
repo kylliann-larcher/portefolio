@@ -34,6 +34,10 @@ const revealObs = new IntersectionObserver(
     entries.forEach((e) => {
       if (e.isIntersecting) {
         e.target.classList.add('is-visible');
+        // la voiture de la carte CarOutremer démarre en même temps que les animations CSS
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          e.target.querySelectorAll('animateMotion').forEach((a) => a.beginElement());
+        }
         revealObs.unobserve(e.target);
       }
     });
