@@ -51,6 +51,18 @@ const revealObs = new IntersectionObserver(
 );
 document.querySelectorAll('.reveal').forEach((el) => revealObs.observe(el));
 
+// ---------- Animations des projets phares : en pause hors de l'écran ----------
+// économise la batterie ; CSS et SVG sont arrêtés au même instant, donc restent synchronisés
+const visualObs = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    const svg = e.target.querySelector('svg');
+    e.target.classList.toggle('is-paused', !e.isIntersecting);
+    if (!svg || !svg.pauseAnimations) return;
+    if (e.isIntersecting) svg.unpauseAnimations(); else svg.pauseAnimations();
+  });
+});
+document.querySelectorAll('.feature-visual').forEach((el) => visualObs.observe(el));
+
 // ---------- Lien actif dans la navigation ----------
 const links = [...nav.querySelectorAll('a')];
 const sections = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
@@ -67,6 +79,13 @@ const navObs = new IntersectionObserver(
 sections.forEach((s) => navObs.observe(s));
 
 // ---------- Filtres des projets ----------
+const grid = document.getElementById('projectGrid');
+const moreBtn = document.getElementById('moreProjects');
+function showAllProjects() {
+  grid.classList.add('show-all');
+  if (moreBtn) { moreBtn.setAttribute('aria-expanded', 'true'); moreBtn.parentElement.hidden = true; }
+}
+if (moreBtn) moreBtn.addEventListener('click', showAllProjects);
 const chips = document.querySelectorAll('.chip');
 const cards = document.querySelectorAll('#projectGrid .card');
 chips.forEach((chip) =>
@@ -77,6 +96,8 @@ chips.forEach((chip) =>
       c.classList.toggle('is-active', active);
       c.setAttribute('aria-pressed', String(active));
     });
+    // un filtre précis montre tous les projets de sa catégorie, y compris les secondaires
+    if (f !== 'all') showAllProjects();
     cards.forEach((card) => {
       card.hidden = f !== 'all' && card.dataset.cat !== f;
       if (!card.hidden) card.classList.add('is-visible');

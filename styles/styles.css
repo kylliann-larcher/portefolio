@@ -149,7 +149,7 @@ html:not(.js) .typed-line { display: none; } /* sans JavaScript : première phra
 .rotator.is-typing .caret { animation: none; }
 @keyframes blink { 50% { opacity: 0; } }
 .lede { max-width: 58ch; margin-top: 26px; color: var(--muted); font-size: 1.08rem; }
-.lede a { color: var(--text); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.lede a, .section-intro a, .org a { color: var(--text); text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
 
 .hero-figure { margin: 0; position: relative; z-index: 0; }
@@ -580,19 +580,34 @@ html:not(.js) .typed-line { display: none; } /* sans JavaScript : première phra
 .atelier .at-file-t { font-size: 6.3px; fill: var(--text); }
 .atelier .at-done-t { font-size: 7.4px; font-weight: 600; fill: var(--surface); }
 .atelier .at-live { fill: var(--ok); }
-.atelier .at-line { font-size: 7px; fill: var(--text); }
-.atelier .at-who { fill: var(--accent); font-weight: 600; }
+.atelier .at-term-bg { fill: #0b1220; stroke: #252c3a; }
+.atelier .at-term-dot { fill: #3a4357; }
+.atelier .at-term-title { font-size: 6.4px; fill: #6f7a8f; }
+.atelier .at-term-cmd { font-size: 7px; fill: #5fd39a; }
+.atelier .at-line { font-size: 7px; fill: #c9d0de; }
+.atelier .at-who { fill: #7b97ff; font-weight: 600; }
+.atelier .at-cursor { fill: #5fd39a; }
 .atelier .at-log rect { fill: var(--surface-2); stroke: var(--line); }
 .atelier .at-log-dot { fill: var(--accent); }
 .atelier .at-cap { font-size: 8.6px; fill: var(--text); }
 .is-visible .atelier .at-bus-flow { animation: b-flow 1s linear infinite; }
 .is-visible .atelier .at-log-dot, .is-visible .atelier .at-live { animation: b-blink 1.6s ease-in-out infinite; }
+.is-visible .atelier .at-cursor { animation: at-cursor 1s steps(1) infinite; }
+@keyframes at-cursor { 50% { opacity: 0; } }
+
+/* Animation hors de l'écran : tout est mis en pause (script.js) */
+.feature-visual.is-paused *, .feature-visual.is-paused *::before, .feature-visual.is-paused *::after { animation-play-state: paused !important; }
 
 @media (prefers-reduced-motion: reduce) {
   .is-visible .bar b,
   .is-visible .scene *, .is-visible .brain *, .is-visible .atelier * { animation: none; }
   .is-visible .bar::before { animation: none; transform: scaleX(1); }
 }
+
+/* Projets secondaires : masqués jusqu'au clic sur « Voir les autres projets » */
+.grid:not(.show-all) .card-extra { display: none; }
+.more-wrap { display: flex; justify-content: center; margin-top: 28px; }
+.more-wrap[hidden] { display: none; }
 
 /* ---------- Filtres & grille ---------- */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
@@ -732,7 +747,17 @@ html:not(.js) .typed-line { display: none; } /* sans JavaScript : première phra
   .header-actions { margin-left: auto; }
   .section { padding-top: 80px; }
   .feature-body { padding: 28px 24px; }
-  .feature-visual { padding: 24px 16px; }
+  .feature-visual { padding: 20px 8px; }
+  /* texte des animations agrandi : sur téléphone le dessin est réduit d'environ 25 % */
+  .brain .b-cap, .atelier .at-cap { font-size: 10.4px; }
+  .brain .b-fam text { font-size: 9.6px; }
+  .brain .b-ai-role { font-size: 8.8px; }
+  .brain .b-live text, .atelier .at-head .at-kicker { font-size: 9px; }
+  .atelier .at-line { font-size: 7.8px; }
+  .atelier .at-file-t { font-size: 6.8px; }
+  .atelier .at-name { font-size: 7.2px; }
+  .video .v-kicker, .video .v-num, .video .v-voice-t, .video .v-time { font-size: 9px; }
+  .scene .city text, .scene .beach-label { font-size: 8.4px; }
   .grid { grid-template-columns: 1fr; }
   .timeline li { grid-template-columns: 1fr; gap: 6px; }
 }
