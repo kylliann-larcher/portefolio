@@ -1,5 +1,20 @@
 // Glossaire : définition courte + liens pour comprendre et pratiquer
 const GLOSSARY = {
+  perceptron: {
+    title: 'Perceptron',
+    def: "Le neurone artificiel le plus simple : il additionne ses entrées pondérées et répond oui ou non. Il apprend en corrigeant ses poids à chaque erreur, mais ne sait tracer qu'une frontière droite.",
+    links: [['Wikipédia : perceptron', 'https://fr.wikipedia.org/wiki/Perceptron']],
+  },
+  pca: {
+    title: 'PCA (analyse en composantes principales)',
+    def: "Résume beaucoup de variables en quelques nouvelles variables qui gardent l'essentiel de l'information. Ici, 10 composantes conservent 95 % de la variance de 30 mesures.",
+    links: [['Wikipédia : analyse en composantes principales', 'https://fr.wikipedia.org/wiki/Analyse_en_composantes_principales']],
+  },
+  'flot-max': {
+    title: 'Flot maximum',
+    def: "Combien d'unités peut-on faire passer d'un point à un autre dans un réseau aux passages limités ? Ici, les unités sont des fourmis et chaque salle n'en accepte qu'un nombre donné à la fois.",
+    links: [['Wikipédia : problème de flot maximum', 'https://fr.wikipedia.org/wiki/Probl%C3%A8me_de_flot_maximum']],
+  },
   accuracy: {
     title: 'Accuracy (exactitude)',
     def: "Part des prédictions justes sur l'ensemble des cas. Trompeuse quand une classe est rare : un modèle qui répond toujours « normal » atteint 99 % s'il n'y a que 1 % d'anomalies.",
