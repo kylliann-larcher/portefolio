@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kylliann-larcher.students-laplateforme.io/sitemap.xml
